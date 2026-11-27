@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+.shader-frame {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+:root {
+  --background: #111111;
+  --foreground: #ffffff;
+  --primary: #ff5f00;
+  --light: #f4f4f4;
+  --ink: #1d1d1d;
+  --muted: #d2d2d2;
+  --border: #bcbcbc;
+  --cvw: min(1vw, 15.36px);
+}
+
+@layer base {
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    background-color: transparent;
+    color: var(--foreground);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), monospace;
+}
+
+/* Subtle micro-dot grid matching vault.hyperiux.com dark sections */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-dot-grid-light {
+  background-image: radial-gradient(rgba(29, 29, 29, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.section-x {
+  padding-left: calc(var(--cvw) * 4.5);
+  padding-right: calc(var(--cvw) * 4.5);
+}
+
+@media (max-width: 768px) {
+  .section-x {
+    padding-left: calc(var(--cvw) * 7);
+    padding-right: calc(var(--cvw) * 7);
+  }
+}
+
+/* Preloader 3x3 square wave animation */
+@keyframes amicro-grid-square-wave {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+    background-color: #ff5f00;
+  }
+}
+
+.amicro-grid-square {
+  width: 6px;
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.85);
+  animation: amicro-grid-square-wave 1.1s ease-in-out infinite;
+}
+
+/* Custom range slider styling for Tune Everything */
+input[type="range"].vault-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: #d0d0d0;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].vault-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 8px;
+  height: 18px;
+  background: #ff5f00;
+  border: none;
+  cursor: pointer;
+}
+
+input[type="range"].vault-slider::-moz-range-thumb {
+  width: 8px;
+  height: 18px;
+  background: #ff5f00;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+/* Marquee animation */
+@keyframes vault-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-vault-marquee {
+  animation: vault-marquee 24s linear infinite;
+}
