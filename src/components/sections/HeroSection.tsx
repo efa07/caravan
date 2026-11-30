@@ -21,7 +21,7 @@ export function HeroSection() {
     return () => ctx.revert();
   }, []);
 
-  const stack = ["React", "Next.js", "GSAP", "Three.js", "WebGL", "Lenis", "Motion"];
+  const stack = ["Python", "Vue.js", "Flutter"];
 
   return (
     <main
@@ -42,35 +42,33 @@ export function HeroSection() {
                 revealed ? "text-[#ff5f00]" : "text-white"
               }`}
             >
-              The Interaction
+              Building the Future
             </span>{" "}
             <br className="hidden sm:block" />
-            Layer Your Website <br className="hidden sm:block" />
-            Is <span className="text-[#ff5f00]">Missing.</span>
+            with Arho <br className="hidden sm:block" />
+            <span className="text-[#ff5f00]">Technology.</span>
           </h1>
         </div>
 
         <div className="hero-stagger flex flex-col items-start gap-7 lg:col-span-5 lg:pl-8">
           <p className="max-w-md text-sm leading-relaxed text-white/80 md:text-[15px]">
-            Source-first scroll systems, cursor effects, text reveals, page
-            transitions, loaders, backgrounds, and WebGL scenes for React and
-            Next.js. Installed as real files in your project, not a dependency
-            you rent.
+            We transform innovative ideas into powerful digital solutions.
+            Your vision, our expertise.
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href="#showcase"
+              href="#services"
               className="flex h-11 items-center gap-2.5 border border-white/25 bg-black/30 px-5 text-sm font-medium text-white transition-colors hover:border-white"
             >
               <span className="inline-block h-1.5 w-1.5 bg-white" />
-              <span>Read Docs</span>
+              <span>Our Services</span>
             </a>
             <a
-              href="#explore"
+              href="mailto:info@arhotechnology.com"
               className="flex h-11 items-center gap-2.5 bg-[#ff5f00] px-5 text-sm font-medium text-[#111111] transition-colors hover:bg-[#ff731f]"
             >
               <span className="inline-block h-1.5 w-1.5 bg-[#111111]" />
-              <span>Browse All Effects</span>
+              <span>Let&apos;s Talk</span>
             </a>
           </div>
         </div>
@@ -84,7 +82,9 @@ export function HeroSection() {
 
         <div className="w-full max-w-4xl overflow-hidden border-y border-white/10 py-4">
           <div className="animate-vault-marquee flex w-max items-center gap-12 whitespace-nowrap">
-            {[...stack, ...stack].map((item, idx) => (
+            {Array.from({ length: 8 }, () => stack)
+              .flat()
+              .map((item, idx) => (
               <span
                 key={idx}
                 className="font-mono-code text-sm tracking-wider text-white/60 transition-colors hover:text-[#ff5f00]"
@@ -97,7 +97,7 @@ export function HeroSection() {
 
         <p className="text-xs text-white/40 transition-colors">
           {revealed
-            ? "You found it — source-first interaction craft, zero lock-in."
+            ? "You found it — building the future with Arho Technology."
             : "Psst, the first sentence is hiding something ."}
         </p>
       </div>

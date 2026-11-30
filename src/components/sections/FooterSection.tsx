@@ -170,10 +170,10 @@ export function FooterSection() {
               <span>Contact Us</span>
             </div>
             <a
-              href="mailto:hello@hyperiux.com"
+              href="mailto:hello@caravan.com"
               className="text-sm text-white/85 transition-colors hover:text-[#ff5f00]"
             >
-              hello@hyperiux.com
+              hello@caravan.com
             </a>
           </div>
 
@@ -210,7 +210,7 @@ export function FooterSection() {
 
         {/* Bottom Copyright */}
         <div className="mt-20 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center">
-          <p>© 2026 Hyperiux. All Rights Reserved.</p>
+          <p>© 2026 Caravan. All Rights Reserved.</p>
           <div className="flex items-center gap-6">
             <a href="#explore" className="transition-colors hover:text-white">
               AI Component Catalogue

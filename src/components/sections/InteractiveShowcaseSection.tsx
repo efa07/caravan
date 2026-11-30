@@ -182,14 +182,15 @@ export function InteractiveShowcaseSection() {
                     <span className="h-2 w-2 rounded-full bg-[#ff5f00]" />
                     <span>amazing_project</span>
                   </div>
-                  <p className="text-white/90">
-                    <span className="text-[#ff5f00]">$</span> npx hyperiux init
+<p className="text-white/90">
+                    <span className="text-[#ff5f00]">$</span> npx caravan add
+                    split-canvas
                   </p>
                   <p className="text-emerald-400">
                     ✓ Configured components &amp; utils
                   </p>
                   <p className="pt-2 text-white/90">
-                    <span className="text-[#ff5f00]">$</span> npx hyperiux add
+                    <span className="text-[#ff5f00]">$</span> npx caravan add
                     split-canvas
                   </p>
                   <p className="text-emerald-400">
@@ -244,7 +245,7 @@ export default function Page() {
                 One command. Real files.
               </h3>
               <p className="text-sm leading-relaxed text-[#666666]">
-                The Hyperiux CLI adds only the effect you asked for and only the
+                The Caravan CLI adds only the effect you asked for and only the
                 files it needs. No runtime dependency on us, no lock-in. Inspect
                 it, change it, keep it.
               </p>

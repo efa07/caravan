@@ -22,9 +22,9 @@ const vaultMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Hyperiux Vault - React & Next.js Interaction Effects.",
+  title: "Arho Technology — Software Development & AI Solutions | Samara, Ethiopia",
   description:
-    "Start with 70+ free source-first effects. Upgrade to Pro for 180+ effects.",
+    "Arho Technology builds innovative software, AI solutions, mobile apps, and cloud infrastructure. Trusted by 30+ clients across Ethiopia. Get in touch today.",
 };
 
 export default function RootLayout({

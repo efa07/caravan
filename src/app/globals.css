@@ -49,7 +49,7 @@
   font-family: var(--font-mono), monospace;
 }
 
-/* Subtle micro-dot grid matching vault.hyperiux.com dark sections */
+/* Subtle micro-dot grid matching vault.caravan.com dark sections */
 .bg-dot-grid {
   background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px);
   background-size: 28px 28px;
