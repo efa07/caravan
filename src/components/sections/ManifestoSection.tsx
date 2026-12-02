@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const STATEMENT =
-  "Scroll systems, cursor effects, text reveals, page transitions, and WebGL scenes, refined on real client launches. Preview the moment you need, install it with one command, then tune it in your own repo. It’s not a black box. It’s not another UI kit. It’s real, inspectable code you own.";
+  "Founded in 2021, Arho Technology has grown from a small startup to a trusted partner for businesses worldwide. Our mission is to leverage cutting-edge technology to solve real-world problems and drive digital transformation.";
 
 export function ManifestoSection() {
   const containerRef = useRef<HTMLElement>(null);

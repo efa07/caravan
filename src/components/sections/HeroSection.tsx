@@ -45,7 +45,7 @@ export function HeroSection() {
               Building the Future
             </span>{" "}
             <br className="hidden sm:block" />
-            with Arho <br className="hidden sm:block" />
+            with Caravan <br className="hidden sm:block" />
             <span className="text-[#ff5f00]">Technology.</span>
           </h1>
         </div>

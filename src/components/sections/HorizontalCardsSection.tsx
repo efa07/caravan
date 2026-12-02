@@ -9,28 +9,28 @@ gsap.registerPlugin(ScrollTrigger);
 const CARDS = [
   {
     icon: "/icons/motion-identity.svg",
-    title: "Motion identity, not decoration",
-    body: "Every effect should reinforce attention, hierarchy, brand feel, or interaction feedback. If motion does not earn its place, it does not belong.",
+    title: "AI",
+    body: "Advanced generative AI solutions for content creation, chatbots, and intelligent assistants tailored to your business needs.",
   },
   {
     icon: "/icons/source-code.svg",
-    title: "Source code you own",
-    body: "Vault is built for people who want control. Every effect lands in your repo as real, inspectable code. No runtime dependency on us. No lock-in. Change anything, keep everything.",
+    title: "Custom Web Development",
+    body: "Custom web applications built with modern frameworks and best practices for optimal performance.",
   },
   {
     icon: "/icons/dependency-honest.svg",
-    title: "Dependency-honest",
-    body: "Effects use serious tools where they are needed: GSAP, Motion, Three.js, WebGL, Lenis, React, and Next.js. No surprise magic. No mystery layer.",
+    title: "Mobile Apps",
+    body: "Native and cross-platform mobile applications that deliver exceptional user experiences.",
   },
   {
     icon: "/icons/agency-grade.svg",
-    title: "Agency-grade creative frontend",
-    body: "Vault is built from Hyperiux’s creative frontend discipline. These effects are refined on launches we actually shipped. Designed with reduced-motion, mobile, and cleanup considerations. Proven where it counts, not just in a sandbox.",
+    title: "UI/UX Design",
+    body: "Beautiful, intuitive interfaces designed to engage users and drive conversions.",
   },
   {
     icon: "/icons/free-entry.svg",
-    title: "Free entry, clear upgrade",
-    body: "Start with 70+ free effects. Upgrade to Pro when you need the full library, advanced systems, complete packs, and ongoing drops.",
+    title: "Cloud Solutions",
+    body: "Scalable cloud infrastructure and deployment strategies for modern applications.",
   },
 ];
 
@@ -68,6 +68,7 @@ export function HorizontalCardsSection() {
 
   return (
     <div
+      id="services"
       ref={triggerRef}
       className="relative z-20 w-full overflow-hidden py-16 text-white lg:flex lg:min-h-screen lg:items-center lg:py-0"
     >

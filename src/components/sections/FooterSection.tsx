@@ -24,8 +24,7 @@ export function FooterSection() {
       {/* Top Final CTA */}
       <div className="relative z-10 max-w-3xl">
         <h2 className="font-display text-[clamp(2.2rem,4.4vw,4rem)] leading-[1.08] font-normal tracking-[-0.03em]">
-          Build the Interaction Layer Your Website{" "}
-          <span className="text-[#ff5f00]">is Missing.</span>
+          Get In <span className="text-[#ff5f00]">Touch.</span>
         </h2>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -34,20 +33,20 @@ export function FooterSection() {
             className="flex h-11 items-center gap-2.5 border border-white/25 bg-black/30 px-5 text-sm font-medium text-white transition-colors hover:border-white"
           >
             <span className="inline-block h-1.5 w-1.5 bg-white" />
-            <span>Browse All Effects</span>
+            <span>Our Portfolio</span>
           </a>
           <a
-            href="#pricing"
+            href="mailto:info@arhotechnology.com"
             className="flex h-11 items-center gap-2.5 bg-[#ff5f00] px-5 text-sm font-medium text-[#111111] transition-colors hover:bg-[#ff731f]"
           >
             <span className="inline-block h-1.5 w-1.5 bg-[#111111]" />
-            <span>Upgrade to Pro</span>
+            <span>Let&apos;s Talk</span>
           </a>
         </div>
 
         <p className="mt-5 flex items-center gap-2 text-xs text-white/55">
           <span>🔒</span>
-          <span>70+ effects free, forever. No credit card.</span>
+          <span>Samara, Afar, Ethiopia · 09-15-51-59-15</span>
         </p>
       </div>
 
@@ -55,39 +54,43 @@ export function FooterSection() {
       <div className="relative z-10 mt-28">
         <div className="mb-8 flex items-center gap-2 text-xs text-white/75">
           <span className="inline-block h-1.5 w-1.5 bg-[#ff5f00]" />
-          <span>Platform</span>
+          <span>Company</span>
         </div>
 
         <div className="grid grid-cols-2 gap-10 md:grid-cols-12">
           <div className="col-span-1 border-t border-white/20 pt-4 md:col-span-2">
-            <h3 className="mb-4 text-xs text-white/45">Vault</h3>
+            <h3 className="mb-4 text-xs text-white/45">Arho</h3>
             <ul className="space-y-2.5 text-sm text-white/85">
-              {["Documentation", "Pricing", "Blog", "Community", "NPM", "MCP"].map(
-                (item) => (
-                  <li key={item}>
-                    <a href="#showcase" className="transition-colors hover:text-[#ff5f00]">
-                      {item}
-                    </a>
-                  </li>
-                )
-              )}
+              {[
+                { label: "Services", href: "#services" },
+                { label: "Portfolio", href: "#explore" },
+                { label: "About Us", href: "#showcase" },
+                { label: "Contact", href: "#pricing" },
+                { label: "FAQ", href: "#faq" },
+                { label: "Partners", href: "#explore" },
+              ].map((item) => (
+                <li key={item.label}>
+                  <a href={item.href} className="transition-colors hover:text-[#ff5f00]">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div className="col-span-2 border-t border-white/20 pt-4 md:col-span-5">
-            <h3 className="mb-4 text-xs text-white/45">Categories</h3>
+            <h3 className="mb-4 text-xs text-white/45">Services &amp; Projects</h3>
             <div className="grid grid-cols-2 gap-4 text-sm text-white/85">
               <ul className="space-y-2.5">
                 {[
-                  "All Effects",
-                  "WebGL",
-                  "Text",
-                  "Backgrounds",
-                  "Buttons",
-                  "Carousels",
+                  "AI",
+                  "Custom Web Development",
+                  "Mobile Apps",
+                  "UI/UX Design",
+                  "Cloud Solutions",
                 ].map((item) => (
                   <li key={item}>
-                    <a href="#explore" className="transition-colors hover:text-[#ff5f00]">
+                    <a href="#services" className="transition-colors hover:text-[#ff5f00]">
                       {item}
                     </a>
                   </li>
@@ -95,12 +98,11 @@ export function FooterSection() {
               </ul>
               <ul className="space-y-2.5">
                 {[
-                  "Scroll",
-                  "Components",
-                  "Navigation",
-                  "Cursor",
-                  "Transitions",
-                  "Loaders",
+                  "Mining License Registration",
+                  "Construction Project Management",
+                  "Plan Management",
+                  "File and Archive management",
+                  "Tax and Royalty Management",
                 ].map((item) => (
                   <li key={item}>
                     <a href="#explore" className="transition-colors hover:text-[#ff5f00]">
@@ -113,31 +115,30 @@ export function FooterSection() {
           </div>
 
           <div className="col-span-1 border-t border-white/20 pt-4 md:col-span-2">
-            <h3 className="mb-4 text-xs text-white/45">Documents</h3>
+            <h3 className="mb-4 text-xs text-white/45">Company</h3>
             <ul className="space-y-2.5 text-sm text-white/85">
-              {["Introduction", "Installation", "CLI", "Dependencies", "License"].map(
-                (item) => (
-                  <li key={item}>
-                    <a href="#showcase" className="transition-colors hover:text-[#ff5f00]">
-                      {item}
-                    </a>
-                  </li>
-                )
-              )}
+              {[
+                { label: "About Us", href: "#showcase" },
+                { label: "Our Mission", href: "#showcase" },
+                { label: "Quality Assured", href: "#showcase" },
+                { label: "Testimonials", href: "#explore" },
+                { label: "Partners", href: "#explore" },
+              ].map((item) => (
+                <li key={item.label}>
+                  <a href={item.href} className="transition-colors hover:text-[#ff5f00]">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div className="col-span-1 border-t border-white/20 pt-4 md:col-span-3">
             <h3 className="mb-4 text-xs text-white/45">Legal</h3>
             <ul className="space-y-2.5 text-sm text-white/85">
-              {[
-                "License Agreement",
-                "Terms of Service",
-                "Privacy Policy",
-                "Refund Policy",
-              ].map((item) => (
+              {["Terms of Service", "Privacy Policy"].map((item) => (
                 <li key={item}>
-                  <a href="#footer" className="transition-colors hover:text-[#ff5f00]">
+                  <a href="#" className="transition-colors hover:text-[#ff5f00]">
                     {item}
                   </a>
                 </li>
@@ -151,13 +152,18 @@ export function FooterSection() {
           <div className="md:col-span-2">
             <div className="mb-4 flex items-center gap-2 border-b border-white/20 pb-3 text-xs text-white/75">
               <span className="inline-block h-1.5 w-1.5 bg-[#ff5f00]" />
-              <span>Socials</span>
+              <span>Contact</span>
             </div>
             <ul className="space-y-2.5 text-sm text-white/85">
-              {["Twitter / X", "LinkedIn", "GitHub", "Instagram"].map((item) => (
-                <li key={item}>
-                  <a href="#footer" className="transition-colors hover:text-[#ff5f00]">
-                    {item}
+              {[
+                { label: "info@arhotechnology.com", href: "mailto:info@arhotechnology.com" },
+                { label: "09-15-51-59-15", href: "tel:+251915515915" },
+                { label: "arhotechnology.com", href: "https://arhotechnology.com/" },
+                { label: "Samara, Afar, Ethiopia", href: "#pricing" },
+              ].map((item) => (
+                <li key={item.label}>
+                  <a href={item.href} className="transition-colors hover:text-[#ff5f00]">
+                    {item.label}
                   </a>
                 </li>
               ))}
@@ -170,21 +176,20 @@ export function FooterSection() {
               <span>Contact Us</span>
             </div>
             <a
-              href="mailto:hello@caravan.com"
+              href="mailto:info@arhotech.com"
               className="text-sm text-white/85 transition-colors hover:text-[#ff5f00]"
             >
-              hello@caravan.com
+              info@arhotech.com
             </a>
           </div>
 
           <div className="md:col-span-5">
             <div className="mb-4 flex items-center gap-2 text-xs text-white/75">
               <span className="inline-block h-1.5 w-1.5 bg-[#ff5f00]" />
-              <span>New effects, in your inbox</span>
+              <span>Stay in Touch</span>
             </div>
             <p className="mb-6 max-w-sm text-xs leading-relaxed text-white/55">
-              Every new drop, plus the occasional behind-the-scenes build. No
-              spam. Unsubscribe anytime.
+              Questions about your project? Reach out to our team anytime.
             </p>
             <form
               onSubmit={handleSubmit}
@@ -210,13 +215,13 @@ export function FooterSection() {
 
         {/* Bottom Copyright */}
         <div className="mt-20 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center">
-          <p>© 2026 Caravan. All Rights Reserved.</p>
+          <p>© 2026 Arho Technology. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <a href="#explore" className="transition-colors hover:text-white">
-              AI Component Catalogue
+              Our Portfolio
             </a>
-            <a href="#faq" className="transition-colors hover:text-white">
-              Hey AI, Learn About Us
+            <a href="#showcase" className="transition-colors hover:text-white">
+              About Arho Technology
             </a>
           </div>
         </div>

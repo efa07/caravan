@@ -1,7 +1,6 @@
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { Preloader } from "@/components/Preloader";
 import { CustomScrollbar } from "@/components/CustomScrollbar";
-import { CookieNudge } from "@/components/CookieNudge";
 import { Navbar } from "@/components/Navbar";
 import { StructureFlowCollection } from "@/shaders/structure-flow/StructureFlowCollection";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -47,7 +46,6 @@ export default function HomePage() {
         </div>
       </div>
 
-      <CookieNudge />
     </SmoothScrollProvider>
   );
 }

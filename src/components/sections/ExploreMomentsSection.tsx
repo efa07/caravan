@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type Category = "Scroll" | "Cursor" | "Text" | "Transitions" | "WebGL";
+type Category = "Projects" | "Partners" | "Testimonials" | "Company";
 
 interface EffectCard {
   title: string;
@@ -12,141 +12,134 @@ interface EffectCard {
 }
 
 const EFFECTS_BY_CATEGORY: Record<Category, EffectCard[]> = {
-  Scroll: [
+  Projects: [
     {
-      title: "Horizontal Feature Reveal",
-      description: "Vertical scroll turned into a panoramic gallery track.",
+      title: "Mining License Registration",
+      description:
+        "Expert assistance in navigating mining regulations and securing necessary licenses. We streamline the registration process and ensure compliance with all regulatory standards.",
       accent: "from-fuchsia-500/30 via-[#ff5f00]/20 to-indigo-500/30",
-      badge: "01 · Burj Khalifa",
+      badge: "Regulatory Compliance · Licensing",
     },
     {
-      title: "Rotation Slider",
-      description: "A pinned slider with 3D card rotation and caption reveals.",
+      title: "Construction Project Management",
+      description:
+        "Comprehensive management for large-scale construction projects ensuring timely delivery. Featuring advanced project management tools and risk analysis capabilities.",
       accent: "from-cyan-500/30 via-sky-500/20 to-[#ff5f00]/25",
-      badge: "3D Pinned Track",
+      badge: "Project Management · Risk Analysis",
     },
     {
-      title: "Parallax Slider",
-      description: "A pinned gallery with clip-path reveals and image parallax.",
+      title: "Plan Management",
+      description:
+        "Strategic planning and oversight for organizational growth and efficiency. We help businesses optimize their resources and implement long-term strategic plans.",
       accent: "from-orange-500/35 via-amber-500/20 to-violet-500/30",
-      badge: "Clip-Path Parallax",
+      badge: "Optimization · Strategic Planning",
     },
     {
-      title: "Ribbon Drift",
-      description: "Image strips that drift at alternating speeds as you scroll.",
+      title: "File and Archive management",
+      description:
+        "Secure and efficient management of digital and physical archives. Built with modern technologies like Python and Vue.js for maximum reliability.",
       accent: "from-white/15 via-[#ff5f00]/20 to-neutral-800/40",
-      badge: "Gradient Ribbon Drift",
+      badge: "Python · Vue.js",
     },
-  ],
-  Cursor: [
     {
-      title: "Magnetic CTA Cluster",
-      description: "Spring-damped pointer attraction with sub-pixel return.",
+      title: "Tax and Royalty Management",
+      description:
+        "Specialized financial services for managing taxes and royalties compliance. Providing accurate financial reporting and ensuring tax regulation adherence.",
       accent: "from-[#ff5f00]/35 via-rose-500/20 to-black",
-      badge: "Pointer Physics",
+      badge: "Financial Reporting · Tax Compliance",
     },
+  ],
+  Partners: [
     {
-      title: "Velocity Trail Gallery",
-      description: "Image stamps spawn along cursor velocity vectors.",
+      title: "Afar Urban Development and Construction",
+      description:
+        "Partnering to deliver innovative digital solutions for urban development and construction management in the Afar region.",
       accent: "from-amber-400/30 via-[#ff5f00]/20 to-zinc-900",
-      badge: "Trail System",
+      badge: "Trusted Partner",
     },
     {
-      title: "Spotlight Mask",
-      description: "Radial shader mask revealing hidden layers under pointer.",
+      title: "Afar Planning and Development",
+      description:
+        "Collaborating on strategic planning tools and digital infrastructure to support regional development initiatives.",
       accent: "from-sky-400/25 via-indigo-500/20 to-black",
-      badge: "Mask Reveal",
+      badge: "Trusted Partner",
     },
     {
-      title: "Context Pill Cursor",
-      description: "Adaptive cursor morphing into contextual action labels.",
+      title: "Afar Mining Resource Development",
+      description:
+        "Providing specialized software solutions for mining resource management, commerce platforms, and license registration.",
       accent: "from-emerald-400/25 via-[#ff5f00]/20 to-black",
-      badge: "Adaptive UI",
+      badge: "Trusted Partner",
     },
-  ],
-  Text: [
     {
-      title: "Split Line Mask Reveal",
-      description: "Overflow-clipped line and word reveals synced to scroll.",
+      title: "Afar Planning Institute",
+      description:
+        "Supporting research and planning excellence through custom software tools for data analysis and institutional management.",
       accent: "from-white/20 via-[#ff5f00]/25 to-black",
-      badge: "Typography",
+      badge: "Trusted Partner",
     },
+  ],
+  Testimonials: [
     {
-      title: "Kinetic Scramble",
-      description: "Deterministic glyph decoding on hover or viewport entry.",
+      title: "Ahmed Hassan",
+      description:
+        "Arho Technology delivered our construction management platform ahead of schedule. Their expertise in modern web technologies is exceptional.",
       accent: "from-[#ff5f00]/35 via-orange-600/20 to-black",
-      badge: "Mono Decode",
+      badge: "Director, Afar Urban Development",
     },
     {
-      title: "Scroll Opacity Scrub",
-      description: "Word-by-word luminance ramp tied to Lenis scroll progress.",
+      title: "Fatima Ali",
+      description:
+        "The team's dedication to quality and performance is unmatched. They delivered our project ahead of schedule and exceeded all expectations.",
       accent: "from-violet-500/25 via-[#ff5f00]/20 to-black",
-      badge: "Scrubbed",
+      badge: "Project Director, Afar Planning",
     },
     {
-      title: "Variable Weight Wave",
-      description: "Pointer-proximity optical weight interpolation across glyphs.",
+      title: "Mohammed Ibrahim",
+      description:
+        "Their mining commerce platform transformed how we handle transactions. The Flutter and Vue.js solution they built is incredibly fast and reliable.",
       accent: "from-cyan-400/25 via-blue-600/20 to-black",
-      badge: "Variable Font",
+      badge: "CTO, Afar Mining Resource",
     },
-  ],
-  Transitions: [
     {
-      title: "Shutter Grid Wipe",
-      description: "Staggered geometric tiles bridging App Router navigations.",
+      title: "Sara Yusuf",
+      description:
+        "Arho Technology provided us with the perfect balance of technical skill and business understanding. A truly collaborative partner.",
       accent: "from-[#ff5f00]/40 via-neutral-900 to-black",
-      badge: "Route Wipe",
-    },
-    {
-      title: "Clip Curtain Overlay",
-      description: "Bezier-eased SVG curtain reveal with scroll restoration.",
-      accent: "from-amber-500/30 via-[#ff5f00]/20 to-black",
-      badge: "Curtain",
-    },
-    {
-      title: "Shared Element Morph",
-      description: "Seamless FLIP geometry handoff between index and detail.",
-      accent: "from-indigo-400/30 via-[#ff5f00]/20 to-black",
-      badge: "FLIP Morph",
-    },
-    {
-      title: "Pixel Dissolve",
-      description: "WebGL threshold dissolve between outgoing and incoming views.",
-      accent: "from-rose-500/30 via-[#ff5f00]/25 to-black",
-      badge: "Shader Wipe",
+      badge: "Product Owner, Afar Planning Institute",
     },
   ],
-  WebGL: [
+  Company: [
     {
-      title: "Orbital Vault Rings",
-      description: "Scroll-coupled 3D torus ribbons with pointer parallax.",
+      title: "50+",
+      description: "Projects",
+      accent: "from-amber-500/30 via-[#ff5f00]/20 to-black",
+      badge: "Track Record",
+    },
+    {
+      title: "30+",
+      description: "Clients across Ethiopia",
+      accent: "from-indigo-400/30 via-[#ff5f00]/20 to-black",
+      badge: "Track Record",
+    },
+    {
+      title: "5+",
+      description: "Years",
+      accent: "from-rose-500/30 via-[#ff5f00]/25 to-black",
+      badge: "Since 2021",
+    },
+    {
+      title: "100%",
+      description: "Satisfaction",
       accent: "from-[#ff5f00]/40 via-amber-500/20 to-black",
-      badge: "Three.js / R3F",
-    },
-    {
-      title: "Plane Wave Distortion",
-      description: "Custom GLSL vertex displacement driven by scroll velocity.",
-      accent: "from-cyan-500/30 via-[#ff5f00]/25 to-black",
-      badge: "GLSL Shader",
-    },
-    {
-      title: "Instanced Magnetic Grid",
-      description: "High-FPS instanced 3D cubes responding to raycasted pointer.",
-      accent: "from-violet-500/30 via-[#ff5f00]/20 to-black",
-      badge: "InstancedMesh",
-    },
-    {
-      title: "Fluid Gradient Mesh",
-      description: "Simplex-noise color field with subtle grain & bloom.",
-      accent: "from-orange-500/35 via-red-500/20 to-black",
-      badge: "Noise Field",
+      badge: "Track Record",
     },
   ],
 };
 
 export function ExploreMomentsSection() {
-  const [category, setCategory] = useState<Category>("Scroll");
-  const categories: Category[] = ["Scroll", "Cursor", "Text", "Transitions", "WebGL"];
+  const [category, setCategory] = useState<Category>("Projects");
+  const categories: Category[] = ["Projects", "Partners", "Testimonials", "Company"];
 
   return (
     <section
@@ -154,8 +147,8 @@ export function ExploreMomentsSection() {
       className="relative overflow-x-clip py-[10%] text-center text-white section-x"
     >
       <h2 className="mx-auto max-w-3xl font-display text-[clamp(2.2rem,4.5vw,4.1rem)] leading-[1.08] font-normal tracking-[-0.03em]">
-        Explore the Moments Your <br className="hidden sm:block" />
-        Website is <span className="text-[#ff5f00]">Missing.</span>
+        Showcasing Our Latest <br className="hidden sm:block" />
+        Projects and <span className="text-[#ff5f00]">Success Stories.</span>
       </h2>
 
       {/* Category Tabs */}

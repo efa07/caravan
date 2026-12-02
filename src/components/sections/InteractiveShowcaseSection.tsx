@@ -11,9 +11,9 @@ import {
 gsap.registerPlugin(ScrollTrigger);
 
 const NAV_ITEMS = [
-  { id: "block-effects", label: "180+ effects" },
-  { id: "block-code", label: "Code you own" },
-  { id: "block-tune", label: "Tune everything" },
+  { id: "block-effects", label: "Who we are" },
+  { id: "block-code", label: "What we build" },
+  { id: "block-tune", label: "Quality Assured" },
 ];
 
 const EASINGS: Record<string, string> = {
@@ -74,7 +74,7 @@ export function InteractiveShowcaseSection() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [duration, stagger, easing]);
 
-  const tuneSentence = "Tune it until it feels right.";
+  const tuneSentence = "Your vision, our expertise, your success.";
 
   return (
     <section
@@ -86,13 +86,13 @@ export function InteractiveShowcaseSection() {
       <div className="mb-20 grid grid-cols-1 gap-8 border-b border-black/10 pb-14 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <p className="max-w-[200px] text-xs leading-relaxed text-[#555555]">
-            Production-grade motion, without the production complexity.
+            Digital Innovation Hub
           </p>
         </div>
         <div className="lg:col-span-8">
           <h2 className="font-display text-[clamp(2rem,4.3vw,3.85rem)] leading-[1.08] font-normal tracking-[-0.03em]">
-            Built for Teams Where the <br className="hidden md:block" />
-            Frontend <span className="text-[#ff5f00]">is the Brand.</span>
+            A Trusted Partner for <br className="hidden md:block" />
+            Businesses <span className="text-[#ff5f00]">Worldwide.</span>
           </h2>
         </div>
       </div>
@@ -162,12 +162,12 @@ export function InteractiveShowcaseSection() {
 
             <div className="max-w-md space-y-2">
               <h3 className="text-xl font-medium text-[#1d1d1d]">
-                Every moment, already built.
+                Who we are.
               </h3>
               <p className="text-sm leading-relaxed text-[#666666]">
-                Scroll systems, cursor presence, text reveals, transitions,
-                loaders and WebGL scenes. Preview exactly how each one behaves
-                before it touches your project.
+                We are a team of passionate developers, designers, and
+                innovators dedicated to creating exceptional digital
+                experiences.
               </p>
             </div>
           </div>
@@ -180,34 +180,35 @@ export function InteractiveShowcaseSection() {
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-white/40">
                     <span className="h-2 w-2 rounded-full bg-[#ff5f00]" />
-                    <span>amazing_project</span>
+                    <span>arho_project</span>
                   </div>
 <p className="text-white/90">
-                    <span className="text-[#ff5f00]">$</span> npx caravan add
-                    split-canvas
+                    <span className="text-[#ff5f00]">$</span> npm run dev
                   </p>
                   <p className="text-emerald-400">
-                    ✓ Configured components &amp; utils
+                    ✓ Vue.js frontend compiled
                   </p>
                   <p className="pt-2 text-white/90">
-                    <span className="text-[#ff5f00]">$</span> npx caravan add
-                    split-canvas
+                    <span className="text-[#ff5f00]">$</span> python manage.py
+                    runserver
                   </p>
                   <p className="text-emerald-400">
-                    ✓ Installed 3 files into components/effects/split-canvas
+                    ✓ Python backend services running
                   </p>
                 </div>
 
                 <div className="mt-6 border border-white/10 bg-[#171717] p-3.5 text-[11px] text-white/75">
                   <div className="mb-2 border-b border-white/10 pb-1.5 text-white/45">
-                    app/page.jsx
+                    app/App.vue
                   </div>
                   <pre className="overflow-x-auto leading-relaxed">
-{`import SplitCanvas from "@/components/effects/split-canvas";
+{`<script setup>
+import AppHeader from "@/components/AppHeader.vue";
+</script>
 
-export default function Page() {
-  return <SplitCanvas intensity={0.85} />;
-}`}
+<template>
+  <AppHeader />
+</template>`}
                   </pre>
                 </div>
               </div>
@@ -215,39 +216,39 @@ export default function Page() {
               {/* File Tree */}
               <div className="bg-[#141414] p-5">
                 <div className="mb-4 border-b border-white/10 pb-2 text-white/50">
-                  amazing_project / Components
+                  arho_project / Components
                 </div>
                 <ul className="space-y-2 text-[11px]">
                   <li className="text-white/70">▸ app</li>
-                  <li className="pl-4 text-white/50">page.jsx</li>
+                  <li className="pl-4 text-white/50">App.vue</li>
                   <li className="text-white/90">▾ components</li>
-                  <li className="pl-4 text-white/90">▾ effects</li>
-                  <li className="pl-8 text-[#ff5f00]">▾ split-canvas</li>
+                  <li className="pl-4 text-white/90">▾ ui</li>
+                  <li className="pl-8 text-[#ff5f00]">▾ app-header</li>
                   <li className="flex items-center justify-between pl-12 text-white/85">
-                    <span>index.jsx</span>
+                    <span>index.js</span>
                     <span className="text-emerald-400">+ Added</span>
                   </li>
                   <li className="flex items-center justify-between pl-12 text-white/85">
-                    <span>SplitCanvasComp.jsx</span>
+                    <span>AppHeader.vue</span>
                     <span className="text-emerald-400">+ Added</span>
                   </li>
                   <li className="flex items-center justify-between pl-12 text-white/85">
                     <span>content.js</span>
                     <span className="text-emerald-400">+ Added</span>
                   </li>
-                  <li className="pl-4 text-white/50">▸ ui</li>
+                  <li className="pl-4 text-white/50">▸ api</li>
                 </ul>
               </div>
             </div>
 
             <div className="max-w-md space-y-2">
               <h3 className="text-xl font-medium text-[#1d1d1d]">
-                One command. Real files.
+                What we build.
               </h3>
               <p className="text-sm leading-relaxed text-[#666666]">
-                The Caravan CLI adds only the effect you asked for and only the
-                files it needs. No runtime dependency on us, no lock-in. Inspect
-                it, change it, keep it.
+                Arho Technology builds innovative software, AI solutions,
+                mobile apps, and cloud infrastructure. Trusted by 30+ clients
+                across Ethiopia.
               </p>
             </div>
           </div>
@@ -339,9 +340,9 @@ export default function Page() {
             </div>
 
             <p className="max-w-lg text-sm leading-relaxed text-[#666666]">
-              Copy, layout, timing, easing, breakpoints, hover states, mobile
-              fallbacks and reduced-motion behaviour are all yours to tune. Try
-              it: drag the sliders.
+              We prioritize &apos;Quality Assured&apos; as a core pillar. Our
+              team follows rigorous testing and quality control processes to
+              ensure flawless delivery and high-performance software.
             </p>
           </div>
         </div>

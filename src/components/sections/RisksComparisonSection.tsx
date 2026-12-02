@@ -8,39 +8,39 @@ gsap.registerPlugin(ScrollTrigger);
 
 const ROWS = [
   {
-    risk: "Dropped Frames",
-    detail: "Precise timing and sequencing tuned against actual hardware*",
-    fix: "Timing",
+    risk: "Unreliable Delivery",
+    detail: "Rigorous testing and quality control processes for flawless delivery.",
+    fix: "Quality Assured",
   },
   {
-    risk: "Motion Noise",
-    detail: "Motion that supports content, not distracts from it.",
-    fix: "Restraint",
+    risk: "Mining Regulations",
+    detail: "Streamlined registration ensuring compliance with all regulatory standards.",
+    fix: "Regulatory Compliance",
   },
   {
-    risk: "Device Motion Off",
-    detail: "Respects user preferences and accessibility out of the box.",
-    fix: "Reduced-Motion",
+    risk: "Project Delays",
+    detail: "Comprehensive management for large-scale projects ensuring timely delivery.",
+    fix: "Project Management",
   },
   {
-    risk: "Jank & Layout Shift",
-    detail: "No unexplained CLS, no jank, no dropped frames as standard.",
-    fix: "Performance Budget",
+    risk: "Archive Security",
+    detail: "Secure and efficient management of digital and physical archives.",
+    fix: "Secure Archives",
   },
   {
-    risk: "Hidden Bundle Size",
-    detail: "Dependency-honest. Every effect pulls in only what's needed.",
-    fix: "Dependency Clarity",
+    risk: "Tax Regulation",
+    detail: "Accurate financial reporting and ensuring tax regulation adherence.",
+    fix: "Tax Compliance",
   },
   {
-    risk: "Touch Devices",
-    detail: "Responsive behavior built for touch and smaller screens.",
-    fix: "Mobile Fallbacks",
+    risk: "Scaling Demand",
+    detail: "Scalable cloud infrastructure and deployment strategies for modern applications.",
+    fix: "Cloud Solutions",
   },
   {
-    risk: "Memory Leaks",
-    detail: "No leaks, no ghosts, no lingering listeners.",
-    fix: "Cleanup On Unmount",
+    risk: "Fragmented Platforms",
+    detail: "Native and cross-platform mobile applications with exceptional user experiences.",
+    fix: "Cross-Platform",
   },
 ];
 
@@ -72,24 +72,23 @@ export function RisksComparisonSection() {
     >
       <div className="mx-auto max-w-3xl text-center">
         <h2 className="font-display text-[clamp(2.2rem,4.4vw,4rem)] leading-[1.08] font-normal tracking-[-0.03em]">
-          Good Motion is <span className="text-[#ff5f00]">Harder</span>
+          Quality Software is <span className="text-[#ff5f00]">Harder</span>
           <br />
           Than it Looks
         </h2>
         <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-white/75">
-          Anyone can add a fade. What&apos;s hard is everything around it. Get
-          timing, restraint, or performance wrong, and the moment meant to
-          impress becomes the reason the site feels worse. Most teams see that
-          risk and drop their ambitions to play it safe. And your interface ends
-          up looking like everyone else&apos;s. Vault is engineered around that
-          discipline by default, not as an afterthought.
+          From mining license registration to construction project management,
+          we are a trusted partner for regional leaders, delivering specialized
+          digital infrastructure. We streamline complex processes and ensure
+          compliance with all regulatory standards, so your organization can
+          focus on growth and efficiency.
         </p>
       </div>
 
       <div className="risk-table mx-auto mt-20 max-w-6xl">
         <div className="mb-4 flex items-center justify-between px-4 text-xs text-white/75">
-          <span>The Risks</span>
-          <span>What Vault Fixes</span>
+          <span>The Challenges</span>
+          <span>How Arho Delivers</span>
         </div>
 
         <div className="space-y-3">

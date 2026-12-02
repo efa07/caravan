@@ -3,10 +3,7 @@
 import { useState } from "react";
 
 export function PricingSection() {
-  const [billing, setBilling] = useState<"quarterly" | "yearly">("quarterly");
-
-  const proPrice = billing === "quarterly" ? 9 : 7;
-  const proPlusPrice = billing === "quarterly" ? 19 : 14;
+  const [view, setView] = useState<"contact" | "location">("contact");
 
   return (
     <section
@@ -16,77 +13,76 @@ export function PricingSection() {
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <h2 className="font-display text-[clamp(2.3rem,4.6vw,4.2rem)] leading-[1.06] font-normal tracking-[-0.03em]">
-            Two Plans. <span className="text-[#ff5f00]">Every</span>
+            Your Vision, <span className="text-[#ff5f00]">Our</span>
             <br />
-            <span className="text-[#ff5f00]">Moment Covered.</span>
+            <span className="text-[#ff5f00]">Expertise.</span>
           </h2>
 
-          {/* Billing Toggle */}
+          {/* Contact / Location Toggle */}
           <div className="inline-flex w-fit items-center border border-black/15 bg-white p-1">
             <button
               type="button"
-              onClick={() => setBilling("quarterly")}
+              onClick={() => setView("contact")}
               className={`cursor-pointer px-4 py-2 text-xs font-medium transition-colors ${
-                billing === "quarterly"
+                view === "contact"
                   ? "bg-[#111111] text-white"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
-              Quarterly
+              Contact
             </button>
             <button
               type="button"
-              onClick={() => setBilling("yearly")}
+              onClick={() => setView("location")}
               className={`flex cursor-pointer items-center gap-2 px-4 py-2 text-xs font-medium transition-colors ${
-                billing === "yearly"
+                view === "location"
                   ? "bg-[#111111] text-white"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
-              <span>Yearly</span>
-              <span className="text-[#ff5f00]">Save 27%</span>
+              <span>Location</span>
+              <span className="text-[#ff5f00]">Ethiopia</span>
             </button>
           </div>
         </div>
 
-        {/* Two Plan Cards */}
+        {/* Two Info Cards */}
         <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-2">
-          {/* PRO */}
+          {/* Services */}
           <div className="flex flex-col justify-between border border-black/10 bg-white p-8 md:p-10">
             <div>
               <div className="flex items-baseline justify-between">
-                <h3 className="text-2xl font-normal tracking-tight">PRO</h3>
+                <h3 className="text-2xl font-normal tracking-tight">Services</h3>
               </div>
               <p className="mt-1 text-xs text-[#666666]">
-                For developers shipping polished interfaces
+                What we build for your business
               </p>
 
               <div className="mt-8 flex items-baseline gap-1">
-                <span className="text-xl text-[#1d1d1d]">$</span>
                 <span className="font-display text-6xl font-normal tracking-tight tabular-nums">
-                  {proPrice}
+                  5
                 </span>
-                <span className="text-xs text-[#666666]">/mo</span>
+                <span className="text-xs text-[#666666]">core services</span>
               </div>
 
               <p className="mt-4 text-xs text-[#666666]">
-                {billing === "quarterly"
-                  ? "Billed $27 every 3 months"
-                  : "Billed $84 every year"}
+                {view === "contact"
+                  ? "info@arhotech.com"
+                  : "Samara, Afar, Ethiopia"}
               </p>
               <p className="mt-1 text-xs text-[#ff5f00]">
-                Go yearly for 3 template credits a year
+                Quality Assured
               </p>
 
               <hr className="my-7 border-black/10" />
 
               <ul className="space-y-3.5 text-sm text-[#333333]">
                 {[
-                  "Every component in the vault",
-                  "5 installs a day · copies, CLI & MCP",
-                  "Template credits on yearly billing only",
-                  "Hyperiux CLI install + auth",
-                  "Code you own · commercial use",
+                  "AI",
+                  "Custom Web Development",
+                  "Mobile Apps",
+                  "UI/UX Design",
+                  "Cloud Solutions",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-3">
                     <span className="flex h-4 w-4 shrink-0 items-center justify-center bg-[#ff5f00] text-[10px] text-white">
@@ -99,55 +95,52 @@ export function PricingSection() {
             </div>
 
             <a
-              href="#footer"
+              href="mailto:info@arhotechnology.com"
               className="mt-10 inline-flex h-11 w-fit items-center gap-2.5 border border-black/20 px-5 text-sm font-medium text-[#111111] transition-colors hover:border-[#ff5f00] hover:text-[#ff5f00]"
             >
               <span className="inline-block h-1.5 w-1.5 bg-[#111111]" />
-              <span>Start Pro</span>
+              <span>Let&apos;s Talk</span>
             </a>
           </div>
 
-          {/* PRO+ */}
+          {/* Partners */}
           <div className="bg-dot-grid relative flex flex-col justify-between bg-[#111111] p-8 text-white md:p-10">
             <span className="absolute top-6 right-8 text-xs font-medium text-[#ff5f00]">
-              Most Complete
+              Trusted Partner
             </span>
 
             <div>
               <h3 className="text-2xl font-normal tracking-tight">
-                PRO<span className="text-[#ff5f00]">+</span>
+                Regional<span className="text-[#ff5f00]"> Leaders</span>
               </h3>
               <p className="mt-1 text-xs text-white/60">
-                For builders who ship whole sites
+                Institutes we collaborate with
               </p>
 
               <div className="mt-8 flex items-baseline gap-1">
-                <span className="text-xl text-white">$</span>
                 <span className="font-display text-6xl font-normal tracking-tight tabular-nums">
-                  {proPlusPrice}
+                  30+
                 </span>
-                <span className="text-xs text-white/60">/mo</span>
+                <span className="text-xs text-white/60">clients</span>
               </div>
 
               <p className="mt-4 text-xs text-white/60">
-                {billing === "quarterly"
-                  ? "Billed $57 every 3 months"
-                  : "Billed $168 every year"}
+                {view === "contact"
+                  ? "09-15-51-59-15"
+                  : "Founded in 2021"}
               </p>
               <p className="mt-1 text-xs text-[#ff5f00]">
-                1 template credit every quarter
+                Since 2021
               </p>
 
               <hr className="my-7 border-white/10" />
 
               <ul className="space-y-3.5 text-sm text-white/85">
                 {[
-                  "Everything: every component & the full template catalogue",
-                  "10 installs a day · copies, CLI & MCP",
-                  "1 template credit every quarter · full catalogue",
-                  "Occasional freebies, on the house",
-                  "Priority access to new drops",
-                  "Code you own · commercial use",
+                  "Afar Urban Development and Construction",
+                  "Afar Planning and Development",
+                  "Afar Mining Resource Development",
+                  "Afar Planning Institute",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-3">
                     <span className="flex h-4 w-4 shrink-0 items-center justify-center bg-[#ff5f00] text-[10px] text-white">
@@ -160,25 +153,25 @@ export function PricingSection() {
             </div>
 
             <a
-              href="#footer"
+              href="mailto:info@arhotechnology.com"
               className="mt-10 inline-flex h-11 w-fit items-center gap-2.5 bg-[#ff5f00] px-5 text-sm font-medium text-[#111111] transition-colors hover:bg-[#ff731f]"
             >
               <span className="inline-block h-1.5 w-1.5 bg-[#111111]" />
-              <span>Get Pro+</span>
+              <span>Contact Us</span>
             </a>
           </div>
         </div>
 
-        {/* Bottom Trust Guarantees */}
+        {/* Bottom Contact Strip */}
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-black/10 pt-6 text-xs text-[#666666] md:flex-row">
           <p className="font-medium text-[#1d1d1d]">
-            Your credits are worth more than the plan.
+            Building innovative software solutions for the modern world.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <span>Cancel anytime</span>
-            <span>Installed code stays in its projects if you cancel</span>
-            <span>INR pricing for India, plus GST</span>
-            <span>Secure self-serve checkout</span>
+            <span>info@arhotechnology.com</span>
+            <span>+251-915-515-915</span>
+            <span>Samara, Afar, Ethiopia</span>
+            <span>arhotechnology.com</span>
           </div>
         </div>
       </div>

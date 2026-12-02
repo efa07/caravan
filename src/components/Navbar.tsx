@@ -16,7 +16,6 @@ function ArhoLogo() {
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openMenu, setOpenMenu] = useState<"effects" | "docs" | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -39,82 +38,6 @@ export function Navbar() {
               : "bg-transparent"
           }`}
         >
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setOpenMenu(openMenu === "effects" ? null : "effects")}
-              className="flex cursor-pointer items-center gap-2 transition-colors hover:text-[#ff5f00]"
-            >
-              <span>Services</span>
-              <span className="inline-flex h-5 w-5 items-center justify-center bg-white/10 text-xs text-[#ff5f00]">
-                +
-              </span>
-            </button>
-            {openMenu === "effects" && (
-              <div
-                onMouseLeave={() => setOpenMenu(null)}
-                className="absolute top-10 left-0 w-52 border border-white/15 bg-[#141414]/95 p-3 shadow-2xl backdrop-blur-md"
-              >
-                {["AI", "Custom Web Development", "Mobile Apps", "UI/UX Design", "Cloud Solutions"].map(
-                  (cat) => (
-                    <a
-                      key={cat}
-                      href="#services"
-                      onClick={() => setOpenMenu(null)}
-                      className="block px-3 py-1.5 text-sm text-white/80 transition-colors hover:bg-white/5 hover:text-[#ff5f00]"
-                    >
-                      {cat}
-                    </a>
-                  )
-                )}
-              </div>
-            )}
-          </div>
-
-          <a href="#explore" className="transition-colors hover:text-[#ff5f00]">
-            Portfolio
-          </a>
-
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setOpenMenu(openMenu === "docs" ? null : "docs")}
-              className="flex cursor-pointer items-center gap-2 transition-colors hover:text-[#ff5f00]"
-            >
-              <span>Company</span>
-              <span className="inline-flex h-5 w-5 items-center justify-center bg-white/10 text-xs text-[#ff5f00]">
-                +
-              </span>
-            </button>
-            {openMenu === "docs" && (
-              <div
-                onMouseLeave={() => setOpenMenu(null)}
-                className="absolute top-10 left-0 w-48 border border-white/15 bg-[#141414]/95 p-3 shadow-2xl backdrop-blur-md"
-              >
-                {["About Us", "Partners", "Testimonials", "FAQ", "Contact"].map(
-                  (item) => (
-                    <a
-                      key={item}
-                      href={
-                        item === "About Us"
-                          ? "#showcase"
-                          : item === "FAQ"
-                            ? "#faq"
-                            : item === "Contact"
-                              ? "#pricing"
-                              : "#explore"
-                      }
-                      onClick={() => setOpenMenu(null)}
-                      className="block px-3 py-1.5 text-sm text-white/80 transition-colors hover:bg-white/5 hover:text-[#ff5f00]"
-                    >
-                      {item}
-                    </a>
-                  )
-                )}
-              </div>
-            )}
-          </div>
-
           <a href="#showcase" className="transition-colors hover:text-[#ff5f00]">
             About Us
           </a>
@@ -170,8 +93,6 @@ export function Navbar() {
         <div className="fixed inset-0 z-[990] flex flex-col justify-between bg-[#111111] px-6 pt-24 pb-10 lg:hidden">
           <div className="flex flex-col gap-5 text-2xl font-normal">
             {[
-              { label: "Services", href: "#services" },
-              { label: "Portfolio", href: "#explore" },
               { label: "About Us", href: "#showcase" },
               { label: "FAQ", href: "#faq" },
               { label: "Contact", href: "#pricing" },
