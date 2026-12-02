@@ -20,14 +20,10 @@ export default function HomePage() {
       <CustomScrollbar />
       <div className="shader-frame pointer-events-none fixed inset-x-0 top-0 -z-10 h-lvh">
         <StructureFlowCollection
-          variant="orbital-sphere"
-          speed={2.14}
-          particleSize={0.015}
-          particleOpacity={0.80}
-          orbitOpacity={0.25}
-          hue={97}
-          scale={1.00}
-          haloOpacity={0.20}
+          variant="logic-core"
+          hue={-163}
+          saturation={1.00}
+          brightness={1.00}
         />
       </div>
       <Navbar />

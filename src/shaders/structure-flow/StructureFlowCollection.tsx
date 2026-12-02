@@ -1,19 +1,31 @@
 "use client";
 
-import {
-  OrbitalSphereBackground,
-  type OrbitalSphereBackgroundProps,
-} from "../orbital-sphere/OrbitalSphereBackground";
+import { Suspense, lazy } from "react";
 
-export type StructureFlowCollectionProps =
-  OrbitalSphereBackgroundProps & {
-    variant: "orbital-sphere";
-  };
+import type { NeuformIsolatedEffectProps } from "../neuform-isolated/NeuformIsolatedEffects";
+
+const LogicCoreField = lazy(() =>
+  import("../neuform-isolated/NeuformIsolatedEffects").then((module) => ({
+    default: module.LogicCoreField,
+  }))
+);
+
+export type StructureFlowCollectionProps = NeuformIsolatedEffectProps & {
+  variant: "logic-core";
+};
+
+const fallback = (
+  <div className="threeui-background" style={{ background: "#050607" }} />
+);
 
 export function StructureFlowCollection({
   variant,
   ...props
 }: StructureFlowCollectionProps) {
-  if (variant !== "orbital-sphere") return null;
-  return <OrbitalSphereBackground {...props} />;
+  if (variant !== "logic-core") return null;
+  return (
+    <Suspense fallback={fallback}>
+      <LogicCoreField {...props} />
+    </Suspense>
+  );
 }
