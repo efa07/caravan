@@ -27,7 +27,7 @@ export function Navbar() {
   return (
     <>
       <nav className="fixed top-0 left-0 z-[1000] hidden w-full items-center justify-between px-[calc(var(--cvw)*4.5)] py-6 lg:flex">
-        <a href="#hero-v3" className="block h-[50px] w-[180px] shrink-0">
+        <a href="#hero-v3" className="block h-[70px] w-[180px] shrink-0">
           <ArhoLogo />
         </a>
 
