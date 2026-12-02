@@ -27,10 +27,10 @@ export function HeroSection() {
     <main
       id="hero-v3"
       ref={sectionRef}
-      className="relative flex min-h-[145vh] w-full flex-col justify-between overflow-x-clip pt-[22vh] pb-16 section-x"
+      className="relative flex min-h-[90svh] w-full flex-col justify-between overflow-x-clip pt-[22vh] pb-16 [@media(max-height:860px)]:pt-[18vh] [@media(max-height:860px)]:pb-10 [@media(max-height:700px)]:pt-[10vh] [@media(max-height:700px)]:pb-8 section-x"
     >
       {/* Main Hero Grid */}
-      <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-8">
+      <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-8 [@media(max-height:700px)]:gap-6">
         <div className="lg:col-span-7">
           <h1
             onMouseEnter={() => setRevealed(true)}
@@ -75,7 +75,7 @@ export function HeroSection() {
       </div>
 
       {/* Lower Hero Trust Strip & Easter Egg Hint */}
-      <div className="mt-40 flex flex-col items-center gap-8 text-center">
+      <div className="mt-20 flex flex-col items-center gap-8 text-center [@media(max-height:860px)]:mt-10 [@media(max-height:700px)]:mt-6 [@media(max-height:700px)]:gap-4">
         <p className="text-xs tracking-wide text-white/45 uppercase">
           Built on the tools your team already trusts
         </p>
