@@ -95,11 +95,6 @@ export function HeroSection() {
           </div>
         </div>
 
-        <p className="text-xs text-white/40 transition-colors">
-          {revealed
-            ? "You found it — building the future with Arho Technology."
-            : "Psst, the first sentence is hiding something ."}
-        </p>
       </div>
     </main>
   );

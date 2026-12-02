@@ -94,37 +94,31 @@ export function InteractiveShowcaseSection() {
             </h2>
           </div>
         </div>
-
-        <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-          {SCREENS.map((screen) => (
-            <a
-              key={screen.id}
-              href={`#${screen.id}`}
-              className="font-display text-lg text-[#1d1d1d] transition-colors duration-300 hover:text-[#ff5f00] md:text-2xl"
-            >
-              {screen.label}
-            </a>
-          ))}
-        </div>
       </section>
 
       {/* One full screen per link */}
-      {SCREENS.map((screen) => (
+      {SCREENS.map((screen) => {
+        const isReversed = screen.id === "block-code";
+        return (
         <section
           key={screen.id}
           id={screen.id}
           className="relative flex min-h-svh scroll-mt-24 items-center border-b border-black/10 bg-[#f4f4f4] py-24 text-[#1d1d1d] section-x"
         >
           <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            {/* Left: screen visual */}
-            <div className="relative order-2 h-[320px] w-full overflow-hidden border border-black/10 bg-[#030509] md:h-[420px] lg:order-1 lg:h-[540px]">
+            {/* Screen visual */}
+            <div
+              className={`relative order-2 h-[320px] w-full overflow-hidden border border-black/10 bg-[#030509] md:h-[420px] lg:h-[540px] ${
+                isReversed ? "lg:order-2" : "lg:order-1"
+              }`}
+            >
               <div className="shader-frame pointer-events-none">
                 <ScreenVisual id={screen.id} />
               </div>
             </div>
 
-            {/* Right: copy */}
-            <div className="order-1 lg:order-2">
+            {/* Copy */}
+            <div className={`order-1 ${isReversed ? "lg:order-1" : "lg:order-2"}`}>
               <p className="flex items-center gap-3 text-xs tracking-[0.2em] text-[#999999] uppercase">
                 <span className="h-px w-8 bg-[#ff5f00]" />
                 {screen.index} / {screen.label}
@@ -138,7 +132,8 @@ export function InteractiveShowcaseSection() {
             </div>
           </div>
         </section>
-      ))}
+        );
+      })}
     </>
   );
 }
