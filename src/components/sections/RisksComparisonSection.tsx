@@ -88,7 +88,7 @@ export function RisksComparisonSection() {
       <div className="risk-table mx-auto mt-20 max-w-6xl">
         <div className="mb-4 flex items-center justify-between px-4 text-xs text-white/75">
           <span>The Challenges</span>
-          <span>How Arho Delivers</span>
+          <span>How Caravan Delivers</span>
         </div>
 
         <div className="space-y-3">

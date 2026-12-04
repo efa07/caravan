@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import { AudioOrbCanvas } from "./three/AudioOrbCanvas";
 
-function ArhoLogo() {
+function CaravanLogo() {
   return (
     <img
-      src="/Logo-2.png"
+      src="/logo-caravan.png"
       alt="Caravan-Technology"
       className="h-full w-full object-contain object-left"
     />
@@ -28,7 +28,7 @@ export function Navbar() {
     <>
       <nav className="fixed top-0 left-0 z-[1000] hidden w-full items-center justify-between px-[calc(var(--cvw)*4.5)] py-6 lg:flex">
         <a href="#hero-v3" className="block h-[70px] w-[180px] shrink-0">
-          <ArhoLogo />
+          <CaravanLogo />
         </a>
 
         <div
@@ -52,7 +52,7 @@ export function Navbar() {
         <div className="flex items-center gap-2.5">
           <AudioOrbCanvas />
           <a
-            href="mailto:info@arhotechnology.com"
+            href="mailto:info@caravantechnology.com"
             className="flex h-[42px] items-center gap-2.5 bg-[#ff5f00] px-5 text-sm font-medium text-[#111111] transition-colors hover:bg-[#ff731f]"
           >
             <span className="inline-block h-1.5 w-1.5 bg-[#111111]" />
@@ -64,7 +64,7 @@ export function Navbar() {
       {/* Mobile Header */}
       <div className="fixed top-0 left-0 z-[1000] flex w-full items-center justify-between bg-[#111111]/75 px-5 py-4 backdrop-blur-md lg:hidden">
         <a href="#hero-v3" className="block h-[16px] w-[124px]">
-          <ArhoLogo />
+          <CaravanLogo />
         </a>
         <div className="flex items-center gap-2.5">
           <AudioOrbCanvas />
@@ -108,7 +108,7 @@ export function Navbar() {
             ))}
           </div>
           <a
-            href="mailto:info@arhotechnology.com"
+            href="mailto:info@caravantechnology.com"
             onClick={() => setMobileOpen(false)}
             className="flex h-12 w-full items-center justify-center gap-2 bg-[#ff5f00] text-base font-medium text-[#111111]"
           >

@@ -22,9 +22,9 @@ const vaultMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Arho Technology — Software Development & AI Solutions | Samara, Ethiopia",
+  title: "Caravan Technology — Software Development & AI Solutions | Samara, Ethiopia",
   description:
-    "Arho Technology builds innovative software, AI solutions, mobile apps, and cloud infrastructure. Trusted by 30+ clients across Ethiopia. Get in touch today.",
+    "Caravan Technology builds innovative software, AI solutions, mobile apps, and cloud infrastructure. Trusted by 30+ clients across Ethiopia. Get in touch today.",
 };
 
 export default function RootLayout({

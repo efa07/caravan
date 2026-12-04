@@ -83,7 +83,7 @@ const EFFECTS_BY_CATEGORY: Record<Category, EffectCard[]> = {
     {
       title: "Ahmed Hassan",
       description:
-        "Arho Technology delivered our construction management platform ahead of schedule. Their expertise in modern web technologies is exceptional.",
+        "Caravan Technology delivered our construction management platform ahead of schedule. Their expertise in modern web technologies is exceptional.",
       accent: "from-[#ff5f00]/35 via-orange-600/20 to-black",
       badge: "Director, Afar Urban Development",
     },
@@ -104,7 +104,7 @@ const EFFECTS_BY_CATEGORY: Record<Category, EffectCard[]> = {
     {
       title: "Sara Yusuf",
       description:
-        "Arho Technology provided us with the perfect balance of technical skill and business understanding. A truly collaborative partner.",
+        "Caravan Technology provided us with the perfect balance of technical skill and business understanding. A truly collaborative partner.",
       accent: "from-[#ff5f00]/40 via-neutral-900 to-black",
       badge: "Product Owner, Afar Planning Institute",
     },

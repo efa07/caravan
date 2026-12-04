@@ -67,7 +67,7 @@ export function PricingSection() {
 
               <p className="mt-4 text-xs text-[#666666]">
                 {view === "contact"
-                  ? "info@arhotech.com"
+                  ? "info@caravantech.com"
                   : "Samara, Afar, Ethiopia"}
               </p>
               <p className="mt-1 text-xs text-[#ff5f00]">
@@ -95,7 +95,7 @@ export function PricingSection() {
             </div>
 
             <a
-              href="mailto:info@arhotechnology.com"
+              href="mailto:info@caravantechnology.com"
               className="mt-10 inline-flex h-11 w-fit items-center gap-2.5 border border-black/20 px-5 text-sm font-medium text-[#111111] transition-colors hover:border-[#ff5f00] hover:text-[#ff5f00]"
             >
               <span className="inline-block h-1.5 w-1.5 bg-[#111111]" />
@@ -153,7 +153,7 @@ export function PricingSection() {
             </div>
 
             <a
-              href="mailto:info@arhotechnology.com"
+              href="mailto:info@caravantechnology.com"
               className="mt-10 inline-flex h-11 w-fit items-center gap-2.5 bg-[#ff5f00] px-5 text-sm font-medium text-[#111111] transition-colors hover:bg-[#ff731f]"
             >
               <span className="inline-block h-1.5 w-1.5 bg-[#111111]" />
@@ -168,10 +168,10 @@ export function PricingSection() {
             Building innovative software solutions for the modern world.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <span>info@arhotechnology.com</span>
+            <span>info@caravantechnology.com</span>
             <span>+251-915-515-915</span>
             <span>Samara, Afar, Ethiopia</span>
-            <span>arhotechnology.com</span>
+            <span>caravantechnology.com</span>
           </div>
         </div>
       </div>

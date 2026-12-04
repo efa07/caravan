@@ -64,7 +64,7 @@ export function HeroSection() {
               <span>Our Services</span>
             </a>
             <a
-              href="mailto:info@arhotechnology.com"
+              href="mailto:info@caravantechnology.com"
               className="flex h-11 items-center gap-2.5 bg-[#ff5f00] px-5 text-sm font-medium text-[#111111] transition-colors hover:bg-[#ff731f]"
             >
               <span className="inline-block h-1.5 w-1.5 bg-[#111111]" />

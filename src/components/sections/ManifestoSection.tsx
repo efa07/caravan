@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const STATEMENT =
-  "Founded in 2021, Arho Technology has grown from a small startup to a trusted partner for businesses worldwide. Our mission is to leverage cutting-edge technology to solve real-world problems and drive digital transformation.";
+  "Founded in 2021, Caravan Technology has grown from a small startup to a trusted partner for businesses worldwide. Our mission is to leverage cutting-edge technology to solve real-world problems and drive digital transformation.";
 
 export function ManifestoSection() {
   const containerRef = useRef<HTMLElement>(null);

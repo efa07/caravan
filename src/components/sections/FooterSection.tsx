@@ -36,7 +36,7 @@ export function FooterSection() {
             <span>Our Portfolio</span>
           </a>
           <a
-            href="mailto:info@arhotechnology.com"
+            href="mailto:info@caravantechnology.com"
             className="flex h-11 items-center gap-2.5 bg-[#ff5f00] px-5 text-sm font-medium text-[#111111] transition-colors hover:bg-[#ff731f]"
           >
             <span className="inline-block h-1.5 w-1.5 bg-[#111111]" />
@@ -59,7 +59,7 @@ export function FooterSection() {
 
         <div className="grid grid-cols-2 gap-10 md:grid-cols-12">
           <div className="col-span-1 border-t border-white/20 pt-4 md:col-span-2">
-            <h3 className="mb-4 text-xs text-white/45">Arho</h3>
+            <h3 className="mb-4 text-xs text-white/45">Caravan</h3>
             <ul className="space-y-2.5 text-sm text-white/85">
               {[
                 { label: "Services", href: "#services" },
@@ -156,9 +156,9 @@ export function FooterSection() {
             </div>
             <ul className="space-y-2.5 text-sm text-white/85">
               {[
-                { label: "info@arhotechnology.com", href: "mailto:info@arhotechnology.com" },
+                { label: "info@caravantechnology.com", href: "mailto:info@caravantechnology.com" },
                 { label: "09-15-51-59-15", href: "tel:+251915515915" },
-                { label: "arhotechnology.com", href: "https://arhotechnology.com/" },
+                { label: "caravantechnology.com", href: "https://caravantechnology.com/" },
                 { label: "Samara, Afar, Ethiopia", href: "#pricing" },
               ].map((item) => (
                 <li key={item.label}>
@@ -176,10 +176,10 @@ export function FooterSection() {
               <span>Contact Us</span>
             </div>
             <a
-              href="mailto:info@arhotech.com"
+              href="mailto:info@caravantech.com"
               className="text-sm text-white/85 transition-colors hover:text-[#ff5f00]"
             >
-              info@arhotech.com
+              info@caravantech.com
             </a>
           </div>
 
@@ -215,13 +215,13 @@ export function FooterSection() {
 
         {/* Bottom Copyright */}
         <div className="mt-20 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center">
-          <p>© 2026 Arho Technology. All rights reserved.</p>
+          <p>© 2026 Caravan Technology. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <a href="#explore" className="transition-colors hover:text-white">
               Our Portfolio
             </a>
             <a href="#showcase" className="transition-colors hover:text-white">
-              About Arho Technology
+              About Caravan Technology
             </a>
           </div>
         </div>

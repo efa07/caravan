@@ -4,20 +4,20 @@ import { useState } from "react";
 
 const FAQS = [
   {
-    q: "What services does Arho Technology offer?",
+    q: "What services does Caravan Technology offer?",
     a: "We specialize in tailored AI solutions, custom web development, native and cross-platform mobile apps, intuitive UI/UX design, and scalable cloud infrastructure.",
   },
   {
-    q: "How does Arho Technology ensure project quality?",
+    q: "How does Caravan Technology ensure project quality?",
     a: "We prioritize 'Quality Assured' as a core pillar. Our team follows rigorous testing and quality control processes to ensure flawless delivery and high-performance software.",
   },
   {
-    q: "Does Arho Technology collaborate with regional institutes?",
+    q: "Does Caravan Technology collaborate with regional institutes?",
     a: "Yes, we are a trusted partner for regional leaders, including Afar Urban Development, Afar Planning Institute, and Mining Resource Development, delivering specialized digital infrastructure.",
   },
   {
-    q: "When was Arho Technology founded?",
-    a: "Founded in 2021, Arho Technology has grown from a local startup to a trusted partner by leveraging cutting-edge technology to solve real-world problems.",
+    q: "When was Caravan Technology founded?",
+    a: "Founded in 2021, Caravan Technology has grown from a local startup to a trusted partner by leveraging cutting-edge technology to solve real-world problems.",
   },
   {
     q: "Can you build AI-integrated software?",
