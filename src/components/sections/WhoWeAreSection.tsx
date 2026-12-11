@@ -488,9 +488,9 @@ export function WhoWeAreSection() {
       id="block-effects"
       ref={sectionRef}
       aria-labelledby="who-we-are-heading"
-      className="relative scroll-mt-24 overflow-x-clip border-b border-black/10 bg-[#f4f4f4] py-20 text-[#1d1d1d] sm:py-24 lg:py-32"
+      className="relative w-full scroll-mt-24 overflow-x-clip border-b border-black/10 bg-[#f4f4f4] py-20 text-[#1d1d1d] sm:py-24 lg:py-32"
     >
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
+      <div className="mx-autopx-4 sm:px-6 lg:px-12">
         {/* Top Editorial Meta Strip */}
         <div className="who-reveal mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-black/10 pb-5 sm:mb-12">
           <p className="flex items-center gap-3 font-mono-code text-xs tracking-[0.2em] text-[#555555] uppercase">

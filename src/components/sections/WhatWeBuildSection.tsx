@@ -242,7 +242,7 @@ export function WhatWeBuildSection() {
       id="block-code"
       className="relative flex min-h-svh scroll-mt-24 items-center border-b border-black/10 bg-[#f4f4f4] py-20 text-[#1d1d1d] lg:py-28"
     >
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
+      <div className="mx-auto  px-4 sm:px-6 lg:px-12">
         <div className="grid grid-cols-1 items-center gap-10 md:gap-12 lg:grid-cols-12 lg:gap-16 xl:gap-24">
           {/* Left Column: Copy, Scannable Service Pillars, Trust Signal & CTA */}
           <div className="lg:col-span-5">

@@ -16,7 +16,8 @@ export function QualityAssuredSection() {
       id="block-tune"
       className="relative flex min-h-svh scroll-mt-24 items-center overflow-x-clip border-b border-black/10 bg-[#f4f4f4] py-16 text-[#1d1d1d] sm:py-20 lg:py-28"
     >
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
+
+      <div className="mx-auto px-4 sm:px-6 lg:px-12">
         <div className="grid grid-cols-1 items-center gap-10 md:gap-12 lg:grid-cols-12 lg:gap-16 xl:gap-24">
           {/* Left Visual Panel (2nd on mobile, 1st on desktop) */}
           <div className="order-2 lg:order-1 lg:col-span-6">
