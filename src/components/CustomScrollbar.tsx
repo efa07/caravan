@@ -32,7 +32,7 @@ export function CustomScrollbar() {
       className="pointer-events-none fixed top-0 right-0 z-[9999] hidden h-screen w-[5px] bg-white/5 md:block"
     >
       <div
-        className="w-full bg-gradient-to-b from-[#ff5f00] to-[#ff2a00] transition-transform duration-75 will-change-transform"
+        className="w-full bg-[#ff5f00] transition-transform duration-75 will-change-transform"
         style={{
           height: `${thumbHeight}px`,
           transform: `translateY(calc(${progress} * (100vh - ${thumbHeight}px)))`,

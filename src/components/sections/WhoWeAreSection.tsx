@@ -411,7 +411,11 @@ function StudioNetworkCanvas({
       />
 
       {/* Interactive Network Canvas */}
-      <canvas ref={canvasRef} className="relative z-10 block size-full" />
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="relative z-10 block size-full"
+      />
 
       {/* Precision Corner Ticks */}
       <span
@@ -437,7 +441,7 @@ function StudioNetworkCanvas({
           <span className="h-1.5 w-1.5 rounded-full bg-[#ff5f00]" />
           CARAVAN TECHNOLOGY
         </span>
-        <span className="hidden text-white/35 sm:inline">01 / STUDIO</span>
+        <span className="hidden text-white/55 sm:inline">01 / STUDIO</span>
       </div>
 
       {/* Bottom Integrated Cluster Readout */}
@@ -448,7 +452,7 @@ function StudioNetworkCanvas({
           </span>
           <span className="block text-white/60">{currentDisc.focusLabel}</span>
         </div>
-        <span className="shrink-0 text-white/40">ABOUT US</span>
+        <span className="shrink-0 text-white/55">ABOUT US</span>
       </div>
     </div>
   );
@@ -488,16 +492,16 @@ export function WhoWeAreSection() {
       id="block-effects"
       ref={sectionRef}
       aria-labelledby="who-we-are-heading"
-      className="relative w-full scroll-mt-24 overflow-x-clip border-b border-black/10 bg-[#f4f4f4] py-20 text-[#1d1d1d] sm:py-24 lg:py-32"
+      className="relative w-full overflow-x-clip border-b border-black/10 bg-[#f4f4f4] py-16 text-[#1d1d1d] sm:py-20 lg:py-28"
     >
-      <div className="mx-autopx-4 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
         {/* Top Editorial Meta Strip */}
         <div className="who-reveal mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-black/10 pb-5 sm:mb-12">
           <p className="flex items-center gap-3 font-mono-code text-xs tracking-[0.2em] text-[#555555] uppercase">
             <span className="h-[2px] w-8 shrink-0 bg-[#ff5f00]" />
             <span>01 / Who we are</span>
           </p>
-          <span className="font-mono-code text-[11px] tracking-[0.16em] text-[#777777] uppercase">
+          <span className="font-mono-code text-[11px] tracking-[0.16em] text-[#666666] uppercase">
             Engineering &amp; Design Collective
           </span>
         </div>
@@ -528,11 +532,11 @@ export function WhoWeAreSection() {
 
             {/* Interactive Core Discipline Selector synced with Network Visual */}
             <div className="who-reveal mt-8 border-y border-black/10 py-4">
-              <span className="mb-3 block font-mono-code text-[10px] tracking-[0.18em] text-[#777777] uppercase">
+              <span className="mb-3 block font-mono-code text-[11px] tracking-[0.18em] text-[#666666] uppercase">
                 Core Disciplines — Select to Inspect Node Cluster
               </span>
               <div
-                role="tablist"
+                role="group"
                 aria-label="Core Studio Disciplines"
                 className="flex flex-wrap gap-2"
               >
@@ -542,17 +546,17 @@ export function WhoWeAreSection() {
                     <button
                       key={disc.id}
                       type="button"
-                      role="tab"
-                      aria-selected={isActive}
+                      aria-pressed={isActive}
                       onClick={() => setActiveDiscipline(disc.id)}
                       onMouseEnter={() => setActiveDiscipline(disc.id)}
-                      className={`inline-flex min-h-[38px] cursor-pointer items-center gap-2 border px-3.5 py-1.5 font-mono-code text-[11px] tracking-[0.12em] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5f00] ${
+                      className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 border px-3.5 py-1.5 font-mono-code text-[11px] tracking-[0.12em] transition-all duration-200 ${
                         isActive
                           ? "border-[#111111] bg-[#111111] text-white"
                           : "border-black/15 bg-white/80 text-[#333333] hover:border-[#ff5f00] hover:text-[#111111]"
                       }`}
                     >
                       <span
+                        aria-hidden="true"
                         className={`h-1.5 w-1.5 transition-colors ${
                           isActive ? "bg-[#ff5f00]" : "bg-black/25"
                         }`}
@@ -571,7 +575,7 @@ export function WhoWeAreSection() {
                 className="group inline-flex min-h-[46px] w-full items-center justify-center gap-3 bg-[#111111] px-6 text-sm font-medium text-white transition-all duration-200 hover:bg-[#ff5f00] hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5f00] sm:w-auto"
               >
                 <span className="h-1.5 w-1.5 bg-[#ff5f00] transition-colors group-hover:bg-[#111111]" />
-                <span>Meet the Team</span>
+                <span>See our work</span>
                 <span
                   aria-hidden="true"
                   className="transition-transform duration-200 group-hover:translate-x-1"
@@ -584,7 +588,7 @@ export function WhoWeAreSection() {
                 href="#block-code"
                 className="group inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 border border-black/20 bg-transparent px-6 text-sm font-medium text-[#1d1d1d] transition-all duration-200 hover:border-[#ff5f00] hover:text-[#ff5f00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5f00] sm:w-auto"
               >
-                <span>Discover our story</span>
+                <span>What we build</span>
                 <span
                   aria-hidden="true"
                   className="transition-transform duration-200 group-hover:translate-x-1"
@@ -611,7 +615,7 @@ export function WhoWeAreSection() {
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono-code text-[11px] tracking-[0.18em] text-[#777777]">
+                  <span className="font-mono-code text-[11px] tracking-[0.18em] text-[#666666]">
                     {metric.index}
                   </span>
                   <span

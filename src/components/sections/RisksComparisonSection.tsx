@@ -1,77 +1,14 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
-
-const ROWS = [
-  {
-    risk: "Unreliable Delivery",
-    detail: "Rigorous testing and quality control processes for flawless delivery.",
-    fix: "Quality Assured",
-  },
-  {
-    risk: "Mining Regulations",
-    detail: "Streamlined registration ensuring compliance with all regulatory standards.",
-    fix: "Regulatory Compliance",
-  },
-  {
-    risk: "Project Delays",
-    detail: "Comprehensive management for large-scale projects ensuring timely delivery.",
-    fix: "Project Management",
-  },
-  {
-    risk: "Archive Security",
-    detail: "Secure and efficient management of digital and physical archives.",
-    fix: "Secure Archives",
-  },
-  {
-    risk: "Tax Regulation",
-    detail: "Accurate financial reporting and ensuring tax regulation adherence.",
-    fix: "Tax Compliance",
-  },
-  {
-    risk: "Scaling Demand",
-    detail: "Scalable cloud infrastructure and deployment strategies for modern applications.",
-    fix: "Cloud Solutions",
-  },
-  {
-    risk: "Fragmented Platforms",
-    detail: "Native and cross-platform mobile applications with exceptional user experiences.",
-    fix: "Cross-Platform",
-  },
-];
-
 export function RisksComparisonSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".risk-row", {
-        y: 24,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".risk-table",
-          start: "top 75%",
-          once: true,
-        },
-      });
-    }, sectionRef);
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
+      aria-labelledby="risks-heading"
       className="relative z-20 w-full overflow-hidden py-[7%] text-white section-x"
     >
       <div className="mx-auto max-w-3xl text-center">
-        <h2 className="font-display text-[clamp(2.2rem,4.4vw,4rem)] leading-[1.08] font-normal tracking-[-0.03em]">
+        <h2
+          id="risks-heading"
+          className="font-display text-[clamp(2.2rem,4.4vw,4rem)] leading-[1.08] font-normal tracking-[-0.03em]"
+        >
           Quality Software is <span className="text-[#ff5f00]">Harder</span>
           <br />
           Than it Looks
@@ -83,40 +20,6 @@ export function RisksComparisonSection() {
           compliance with all regulatory standards, so your organization can
           focus on growth and efficiency.
         </p>
-      </div>
-
-      <div className="risk-table mx-auto mt-20 max-w-6xl">
-        <div className="mb-4 flex items-center justify-between px-4 text-xs text-white/75">
-          <span>The Challenges</span>
-          <span>How Caravan Delivers</span>
-        </div>
-
-        <div className="space-y-3">
-          {ROWS.map((row) => (
-            <div
-              key={row.risk}
-              className="risk-row grid grid-cols-1 items-center gap-3 border border-white/10 bg-[#171717]/90 px-4 py-3.5 transition-colors hover:border-white/25 md:grid-cols-12"
-            >
-              <div className="flex items-center gap-3 md:col-span-3">
-                <span className="text-sm text-white/90">{row.risk}</span>
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#111111] text-xs text-red-500">
-                  ✕
-                </span>
-              </div>
-
-              <div className="font-mono-code text-xs text-white/60 md:col-span-6 md:text-center">
-                {row.detail}
-              </div>
-
-              <div className="flex items-center justify-between gap-3 md:col-span-3 md:justify-end">
-                <span className="text-sm text-white/90">{row.fix}</span>
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#111111] text-xs text-emerald-500">
-                  ✓
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

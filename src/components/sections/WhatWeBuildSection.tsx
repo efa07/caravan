@@ -74,7 +74,7 @@ function IsometricStackGraphic({
           <span className="h-1.5 w-1.5 rounded-full bg-[#ff5f00]" />
           Architecture Stack
         </span>
-        <span className="font-mono-code text-white/40">Interactive Layers</span>
+        <span className="font-mono-code text-white/55">Interactive Layers</span>
       </div>
 
       {/* Scaled Isometric Wireframe Stack */}
@@ -82,8 +82,8 @@ function IsometricStackGraphic({
         <svg
           viewBox="0 0 555 390"
           className="h-auto w-full max-w-[490px] select-none"
-          role="img"
-          aria-label="Interactive isometric technology stack"
+          aria-hidden="true"
+          focusable="false"
         >
           {/* Central vertical axis guide */}
           <line
@@ -221,12 +221,12 @@ function IsometricStackGraphic({
       </div>
 
       {/* Bottom active layer readout */}
-      <div className="relative z-10 flex items-center justify-between border-t border-white/10 pt-4 text-xs">
-        <span className="font-mono-code text-[#ff5f00]">
+      <div className="relative z-10 flex flex-col gap-1.5 border-t border-white/10 pt-4 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        <span className="shrink-0 font-mono-code text-[#ff5f00]">
           {SERVICE_LAYERS.find((s) => s.id === activeId)?.code} ·{" "}
           {SERVICE_LAYERS.find((s) => s.id === activeId)?.label}
         </span>
-        <span className="hidden text-white/55 sm:inline">
+        <span className="text-white/70">
           {SERVICE_LAYERS.find((s) => s.id === activeId)?.summary}
         </span>
       </div>
@@ -240,20 +240,20 @@ export function WhatWeBuildSection() {
   return (
     <section
       id="block-code"
-      className="relative flex min-h-svh scroll-mt-24 items-center border-b border-black/10 bg-[#f4f4f4] py-20 text-[#1d1d1d] lg:py-28"
+      className="relative flex min-h-svh items-center border-b border-black/10 bg-[#f4f4f4] py-20 text-[#1d1d1d] lg:py-28"
     >
-      <div className="mx-auto  px-4 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
         <div className="grid grid-cols-1 items-center gap-10 md:gap-12 lg:grid-cols-12 lg:gap-16 xl:gap-24">
           {/* Left Column: Copy, Scannable Service Pillars, Trust Signal & CTA */}
           <div className="lg:col-span-5">
-            <p className="flex items-center gap-3 text-xs tracking-[0.2em] text-[#777777] uppercase">
-              <span className="h-px w-8 bg-[#ff5f00]" />
+            <p className="flex items-center gap-3 font-mono-code text-xs tracking-[0.2em] text-[#666666] uppercase">
+              <span aria-hidden="true" className="h-px w-8 bg-[#ff5f00]" />
               02 / What we build
             </p>
 
-            <h3 className="mt-5 font-display text-[clamp(2.25rem,4.2vw,3.9rem)] leading-[1.04] font-normal tracking-[-0.03em] text-[#1d1d1d]">
+            <h2 className="mt-5 font-display text-[clamp(2.25rem,4.2vw,3.9rem)] leading-[1.04] font-normal tracking-[-0.03em] text-[#1d1d1d]">
               What we build<span className="text-[#ff5f00]">.</span>
-            </h3>
+            </h2>
 
             <p className="mt-5 max-w-md text-base leading-relaxed text-[#555555]">
               Caravan Technology engineers scalable digital products—from
@@ -269,9 +269,10 @@ export function WhatWeBuildSection() {
                   <button
                     key={service.id}
                     type="button"
+                    aria-pressed={isActive}
                     onMouseEnter={() => setActiveId(service.id)}
                     onClick={() => setActiveId(service.id)}
-                    className={`group flex w-full cursor-pointer items-center justify-between border px-4 py-3 text-left transition-all duration-200 ${
+                    className={`group flex min-h-[48px] w-full cursor-pointer items-center justify-between border px-4 py-3 text-left transition-all duration-200 ${
                       isActive
                         ? "border-[#ff5f00] bg-white shadow-xs"
                         : "border-black/10 bg-white/60 hover:border-black/25 hover:bg-white"
@@ -280,7 +281,7 @@ export function WhatWeBuildSection() {
                     <div className="flex items-center gap-3">
                       <span
                         className={`font-mono-code text-[11px] font-medium ${
-                          isActive ? "text-[#ff5f00]" : "text-[#888888]"
+                          isActive ? "text-[#ff5f00]" : "text-[#666666]"
                         }`}
                       >
                         {service.code}
@@ -290,10 +291,11 @@ export function WhatWeBuildSection() {
                       </span>
                     </div>
                     <span
+                      aria-hidden="true"
                       className={`text-xs transition-transform duration-200 ${
                         isActive
                           ? "translate-x-0 text-[#ff5f00]"
-                          : "-translate-x-1 text-[#999999] group-hover:translate-x-0"
+                          : "-translate-x-1 text-[#666666] group-hover:translate-x-0"
                       }`}
                     >
                       →
@@ -319,7 +321,7 @@ export function WhatWeBuildSection() {
                 className="inline-flex h-11 w-fit items-center gap-2.5 bg-[#111111] px-5 text-sm font-medium text-white transition-colors hover:bg-[#ff5f00] hover:text-[#111111]"
               >
                 <span className="inline-block h-1.5 w-1.5 bg-[#ff5f00] transition-colors" />
-                <span>Explore Our Services</span>
+                <span>See our work</span>
               </a>
             </div>
           </div>

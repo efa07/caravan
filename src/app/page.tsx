@@ -30,9 +30,15 @@ export default function HomePage() {
           haloOpacity={0.20}
         />
       </div>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100003] focus:bg-[#ff5f00] focus:px-4 focus:py-3 focus:text-sm focus:font-medium focus:text-[#111111]"
+      >
+        Skip to main content
+      </a>
       <Navbar />
 
-      <div className="relative">
+      <main id="main-content" tabIndex={-1} className="relative outline-none">
         <HeroSection />
         <div className="relative z-10">
           <InteractiveShowcaseSection />
@@ -44,7 +50,7 @@ export default function HomePage() {
           <FaqSection />
           <FooterSection />
         </div>
-      </div>
+      </main>
 
     </SmoothScrollProvider>
   );
