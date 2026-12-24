@@ -1,7 +1,3 @@
-"use client";
-
-import { useState } from "react";
-
 const CARAVAN_LINKS = [
   { label: "Services", href: "#services" },
   { label: "Portfolio", href: "#explore" },
@@ -35,29 +31,7 @@ const COMPANY_LINKS = [
   { label: "Partners", href: "#explore" },
 ];
 
-const CONTACT_LINKS: {
-  label: string;
-  href?: string;
-}[] = [
-  {
-    label: "info@caravantechnology.com",
-    href: "mailto:info@caravantechnology.com",
-  },
-  { label: "+251 915 515 915", href: "tel:+251915515915" },
-  { label: "Addis Ababa, Ethiopia" },
-];
-
 export function FooterSection() {
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail("");
-  };
-
   return (
     <footer
       id="footer"
@@ -173,79 +147,6 @@ export function FooterSection() {
                 </li>
               ))}
             </ul>
-          </div>
-        </div>
-
-        {/* Second Row: Contact, Newsletter */}
-        <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-12">
-          <div className="md:col-span-7">
-            <div className="mb-4 flex items-center gap-2 border-b border-white/20 pb-3 text-xs text-white/75">
-              <span aria-hidden="true" className="inline-block h-1.5 w-1.5 bg-[#ff5f00]" />
-              <span>Contact</span>
-            </div>
-            <ul className="grid grid-cols-1 gap-x-10 gap-y-2.5 text-sm text-white/85 sm:grid-cols-2">
-              {CONTACT_LINKS.map((item) => (
-                <li key={item.label}>
-                  {item.href ? (
-                    <a
-                      href={item.href}
-                      className="transition-colors hover:text-[#ff5f00]"
-                    >
-                      {item.label}
-                    </a>
-                  ) : (
-                    item.label
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="md:col-span-5">
-            <div className="mb-4 flex items-center gap-2 border-b border-white/20 pb-3 text-xs text-white/75">
-              <span aria-hidden="true" className="inline-block h-1.5 w-1.5 bg-[#ff5f00]" />
-              <span>Stay in Touch</span>
-            </div>
-            <p className="mb-6 max-w-sm text-sm leading-relaxed text-white/65">
-              Questions about your project? Reach out to our team anytime.
-            </p>
-            <form
-              onSubmit={handleSubmit}
-              className="flex items-center gap-4 border-b border-white/30 pb-2 transition-colors focus-within:border-[#ff5f00]"
-            >
-              <label htmlFor="footer-email" className="sr-only">
-                Email address
-              </label>
-              <input
-                id="footer-email"
-                name="email"
-                type="email"
-                required
-                autoComplete="email"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (subscribed) setSubscribed(false);
-                }}
-                placeholder="Your email"
-                className="w-full bg-transparent text-sm text-white placeholder:text-white/55"
-              />
-              <button
-                type="submit"
-                disabled={subscribed}
-                className="inline-flex shrink-0 cursor-pointer items-center gap-2 text-sm font-medium text-white transition-colors hover:text-[#ff5f00] disabled:cursor-default disabled:text-white/65"
-              >
-                <span>{subscribed ? "Subscribed" : "Subscribe"}</span>
-                {subscribed && <span aria-hidden="true">✓</span>}
-              </button>
-            </form>
-            <p
-              role="status"
-              aria-live="polite"
-              className="mt-3 min-h-5 text-sm text-[#ff731f]"
-            >
-              {subscribed ? "Thanks — we'll be in touch soon." : ""}
-            </p>
           </div>
         </div>
 
