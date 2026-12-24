@@ -11,6 +11,10 @@ export function AudioOrbCanvas() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
     let raf = 0;
     let phase = 0;
 
@@ -36,10 +40,19 @@ export function AudioOrbCanvas() {
       }
       ctx.stroke();
       phase += 0.12;
-      raf = requestAnimationFrame(draw);
     };
 
-    raf = requestAnimationFrame(draw);
+    const loop = () => {
+      draw();
+      raf = requestAnimationFrame(loop);
+    };
+
+    if (prefersReduced) {
+      draw();
+    } else {
+      raf = requestAnimationFrame(loop);
+    }
+
     return () => cancelAnimationFrame(raf);
   }, []);
 

@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
+
+const STACK = ["Python", "Vue.js", "Flutter"];
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const ctx = gsap.context(() => {
       gsap.from(".hero-stagger", {
         y: 28,
@@ -21,29 +24,21 @@ export function HeroSection() {
     return () => ctx.revert();
   }, []);
 
-  const stack = ["Python", "Vue.js", "Flutter"];
-
   return (
-    <main
+    <section
       id="hero-v3"
       ref={sectionRef}
-      className="relative flex min-h-[90svh] w-full flex-col justify-between overflow-x-clip pt-[22vh] pb-16 [@media(max-height:860px)]:pt-[18vh] [@media(max-height:860px)]:pb-10 [@media(max-height:700px)]:pt-[10vh] [@media(max-height:700px)]:pb-8 section-x"
+      aria-labelledby="hero-heading"
+      className="section-x relative flex min-h-[90svh] w-full flex-col justify-between overflow-x-clip pt-[22vh] pb-16 [@media(max-height:860px)]:pt-[18vh] [@media(max-height:860px)]:pb-10 [@media(max-height:700px)]:pt-[10vh] [@media(max-height:700px)]:pb-8"
     >
       {/* Main Hero Grid */}
       <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-8 [@media(max-height:700px)]:gap-6">
         <div className="lg:col-span-7">
           <h1
-            onMouseEnter={() => setRevealed(true)}
-            onMouseLeave={() => setRevealed(false)}
+            id="hero-heading"
             className="hero-stagger font-display text-[clamp(2.75rem,6.4vw,5.75rem)] leading-[1.08] font-normal tracking-[-0.035em] text-white"
           >
-            <span
-              className={`transition-colors duration-300 ${
-                revealed ? "text-[#ff5f00]" : "text-white"
-              }`}
-            >
-              Building the Future
-            </span>{" "}
+            Building the Future{" "}
             <br className="hidden sm:block" />
             with Caravan <br className="hidden sm:block" />
             <span className="text-[#ff5f00]">Technology.</span>
@@ -74,28 +69,31 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Lower Hero Trust Strip & Easter Egg Hint */}
+      {/* Lower Hero Trust Strip */}
       <div className="mt-20 flex flex-col items-center gap-8 text-center [@media(max-height:860px)]:mt-10 [@media(max-height:700px)]:mt-6 [@media(max-height:700px)]:gap-4">
-        <p className="text-xs tracking-wide text-white/45 uppercase">
+        <p className="text-xs tracking-wide text-white/60 uppercase">
           Built on the tools your team already trusts
         </p>
 
-        <div className="w-full max-w-4xl overflow-hidden border-y border-white/10 py-4">
-          <div className="animate-vault-marquee flex w-max items-center gap-12 whitespace-nowrap">
-            {Array.from({ length: 8 }, () => stack)
+        <div
+          aria-hidden="true"
+          className="w-full max-w-4xl overflow-hidden border-y border-white/10 py-4"
+        >
+          <div className="animate-vault-marquee marquee-track flex w-max items-center gap-12 whitespace-nowrap">
+            {Array.from({ length: 8 }, () => STACK)
               .flat()
               .map((item, idx) => (
-              <span
-                key={idx}
-                className="font-mono-code text-sm tracking-wider text-white/60 transition-colors hover:text-[#ff5f00]"
-              >
-                {item}
-              </span>
-            ))}
+                <span
+                  key={idx}
+                  className="font-mono-code text-sm tracking-wider text-white/60 transition-colors hover:text-[#ff5f00]"
+                >
+                  {item}
+                </span>
+              ))}
           </div>
         </div>
-
+        <p className="sr-only">Trusted stack: Python, Vue.js, and Flutter.</p>
       </div>
-    </main>
+    </section>
   );
 }

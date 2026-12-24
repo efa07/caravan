@@ -25,6 +25,24 @@
     color: var(--foreground);
     scrollbar-width: none;
     -ms-overflow-style: none;
+    scroll-padding-top: 6.5rem;
+  }
+
+  @media (max-width: 1024px) {
+    html {
+      scroll-padding-top: 5.5rem;
+    }
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--background);
   }
 
   html::-webkit-scrollbar {
@@ -133,4 +151,34 @@ input[type="range"].vault-slider::-moz-range-thumb {
 
 .animate-vault-marquee {
   animation: vault-marquee 24s linear infinite;
+}
+
+.marquee-track:hover,
+.marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-vault-marquee {
+    animation: none;
+    transform: none;
+  }
 }

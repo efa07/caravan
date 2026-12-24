@@ -6,6 +6,12 @@ import * as THREE from "three";
 
 function FooterHorizon() {
   const meshRef = useRef<THREE.Group>(null);
+  const prefersReduced = useMemo(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    []
+  );
 
   const particles = useMemo(() => {
     const count = 180;
@@ -19,7 +25,7 @@ function FooterHorizon() {
   }, []);
 
   useFrame((state) => {
-    if (!meshRef.current) return;
+    if (!meshRef.current || prefersReduced) return;
     meshRef.current.rotation.z = state.clock.elapsedTime * 0.03;
     meshRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.15) * 0.05;
   });
@@ -46,7 +52,10 @@ function FooterHorizon() {
 
 export function FooterWebGLCanvas() {
   return (
-    <div className="pointer-events-none absolute top-[-12vh] left-[3%] z-0 block h-[calc(100%+12vh)] w-full">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute top-[-12vh] left-[3%] z-0 block h-[calc(100%+12vh)] w-full"
+    >
       <Canvas
         camera={{ position: [0, 0, 6], fov: 45 }}
         dpr={[1, 1.5]}

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import "@/shaders/threeui.css";
@@ -25,6 +25,20 @@ export const metadata: Metadata = {
   title: "Caravan Technology — Software Development & AI Solutions | Samara, Ethiopia",
   description:
     "Caravan Technology builds innovative software, AI solutions, mobile apps, and cloud infrastructure. Trusted by 30+ clients across Ethiopia. Get in touch today.",
+  openGraph: {
+    title: "Caravan Technology — Software Development & AI Solutions",
+    description:
+      "We transform innovative ideas into powerful digital solutions across AI, web, mobile, design, and cloud.",
+    locale: "en_US",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  colorScheme: "dark",
+  themeColor: "#111111",
 };
 
 export default function RootLayout({

@@ -48,6 +48,8 @@ export function RisksComparisonSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const ctx = gsap.context(() => {
       gsap.from(".risk-row", {
         y: 24,
@@ -68,10 +70,14 @@ export function RisksComparisonSection() {
   return (
     <section
       ref={sectionRef}
+      aria-labelledby="risks-heading"
       className="relative z-20 w-full overflow-hidden py-[7%] text-white section-x"
     >
       <div className="mx-auto max-w-3xl text-center">
-        <h2 className="font-display text-[clamp(2.2rem,4.4vw,4rem)] leading-[1.08] font-normal tracking-[-0.03em]">
+        <h2
+          id="risks-heading"
+          className="font-display text-[clamp(2.2rem,4.4vw,4rem)] leading-[1.08] font-normal tracking-[-0.03em]"
+        >
           Quality Software is <span className="text-[#ff5f00]">Harder</span>
           <br />
           Than it Looks
@@ -86,37 +92,49 @@ export function RisksComparisonSection() {
       </div>
 
       <div className="risk-table mx-auto mt-20 max-w-6xl">
-        <div className="mb-4 flex items-center justify-between px-4 text-xs text-white/75">
+        <div className="mb-4 flex items-center justify-between px-4 font-mono-code text-[11px] tracking-[0.14em] text-white/65 uppercase">
           <span>The Challenges</span>
           <span>How Caravan Delivers</span>
         </div>
 
-        <div className="space-y-3">
+        <ul className="flex flex-col gap-3">
           {ROWS.map((row) => (
-            <div
+            <li
               key={row.risk}
               className="risk-row grid grid-cols-1 items-center gap-3 border border-white/10 bg-[#171717]/90 px-4 py-3.5 transition-colors hover:border-white/25 md:grid-cols-12"
             >
               <div className="flex items-center gap-3 md:col-span-3">
-                <span className="text-sm text-white/90">{row.risk}</span>
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#111111] text-xs text-red-500">
+                <span className="text-sm text-white/90">
+                  <span className="sr-only">Challenge: </span>
+                  {row.risk}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#111111] text-xs text-white/50"
+                >
                   ✕
                 </span>
               </div>
 
-              <div className="font-mono-code text-xs text-white/60 md:col-span-6 md:text-center">
+              <div className="font-mono-code text-sm leading-relaxed text-white/70 md:col-span-6 md:text-center">
                 {row.detail}
               </div>
 
               <div className="flex items-center justify-between gap-3 md:col-span-3 md:justify-end">
-                <span className="text-sm text-white/90">{row.fix}</span>
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#111111] text-xs text-emerald-500">
+                <span className="text-sm text-white/90">
+                  <span className="sr-only">Caravan delivers: </span>
+                  {row.fix}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#111111] text-xs text-[#ff5f00]"
+                >
                   ✓
                 </span>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

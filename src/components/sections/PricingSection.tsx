@@ -8,22 +8,31 @@ export function PricingSection() {
   return (
     <section
       id="pricing"
+      aria-labelledby="contact-heading"
       className="relative z-20 bg-[#f4f4f4] py-[7%] text-[#1d1d1d] section-x"
     >
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <h2 className="font-display text-[clamp(2.3rem,4.6vw,4.2rem)] leading-[1.06] font-normal tracking-[-0.03em]">
+          <h2
+            id="contact-heading"
+            className="font-display text-[clamp(2.3rem,4.6vw,4.2rem)] leading-[1.06] font-normal tracking-[-0.03em]"
+          >
             Your Vision, <span className="text-[#ff5f00]">Our</span>
             <br />
             <span className="text-[#ff5f00]">Expertise.</span>
           </h2>
 
           {/* Contact / Location Toggle */}
-          <div className="inline-flex w-fit items-center border border-black/15 bg-white p-1">
+          <div
+            role="group"
+            aria-label="Contact details view"
+            className="inline-flex w-fit items-center border border-black/15 bg-white p-1"
+          >
             <button
               type="button"
+              aria-pressed={view === "contact"}
               onClick={() => setView("contact")}
-              className={`cursor-pointer px-4 py-2 text-xs font-medium transition-colors ${
+              className={`min-h-10 cursor-pointer px-4 py-2 text-xs font-medium transition-colors ${
                 view === "contact"
                   ? "bg-[#111111] text-white"
                   : "text-[#555555] hover:text-[#111111]"
@@ -33,8 +42,9 @@ export function PricingSection() {
             </button>
             <button
               type="button"
+              aria-pressed={view === "location"}
               onClick={() => setView("location")}
-              className={`flex cursor-pointer items-center gap-2 px-4 py-2 text-xs font-medium transition-colors ${
+              className={`flex min-h-10 cursor-pointer items-center gap-2 px-4 py-2 text-xs font-medium transition-colors ${
                 view === "location"
                   ? "bg-[#111111] text-white"
                   : "text-[#555555] hover:text-[#111111]"
@@ -54,7 +64,7 @@ export function PricingSection() {
               <div className="flex items-baseline justify-between">
                 <h3 className="text-2xl font-normal tracking-tight">Services</h3>
               </div>
-              <p className="mt-1 text-xs text-[#666666]">
+              <p className="mt-1 text-sm text-[#666666]">
                 What we build for your business
               </p>
 
@@ -62,21 +72,28 @@ export function PricingSection() {
                 <span className="font-display text-6xl font-normal tracking-tight tabular-nums">
                   5
                 </span>
-                <span className="text-xs text-[#666666]">core services</span>
+                <span className="text-sm text-[#666666]">core services</span>
               </div>
 
-              <p className="mt-4 text-xs text-[#666666]">
-                {view === "contact"
-                  ? "info@caravantech.com"
-                  : "Samara, Afar, Ethiopia"}
+              <p className="mt-4 text-sm text-[#555555]">
+                {view === "contact" ? (
+                  <a
+                    href="mailto:info@caravantechnology.com"
+                    className="underline decoration-black/20 underline-offset-4 transition-colors hover:text-[#111111] hover:decoration-[#ff5f00]"
+                  >
+                    info@caravantechnology.com
+                  </a>
+                ) : (
+                  "Samara, Afar, Ethiopia"
+                )}
               </p>
-              <p className="mt-1 text-xs text-[#ff5f00]">
+              <p className="mt-1 text-xs font-medium text-[#ff5f00]">
                 Quality Assured
               </p>
 
               <hr className="my-7 border-black/10" />
 
-              <ul className="space-y-3.5 text-sm text-[#333333]">
+              <ul className="flex flex-col gap-3.5 text-sm text-[#333333]">
                 {[
                   "AI",
                   "Custom Web Development",
@@ -85,7 +102,10 @@ export function PricingSection() {
                   "Cloud Solutions",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-3">
-                    <span className="flex h-4 w-4 shrink-0 items-center justify-center bg-[#ff5f00] text-[10px] text-white">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-4 w-4 shrink-0 items-center justify-center bg-[#ff5f00] text-[10px] text-white"
+                    >
                       ✓
                     </span>
                     <span>{item}</span>
@@ -113,7 +133,7 @@ export function PricingSection() {
               <h3 className="text-2xl font-normal tracking-tight">
                 Regional<span className="text-[#ff5f00]"> Leaders</span>
               </h3>
-              <p className="mt-1 text-xs text-white/60">
+              <p className="mt-1 text-sm text-white/70">
                 Institutes we collaborate with
               </p>
 
@@ -121,21 +141,28 @@ export function PricingSection() {
                 <span className="font-display text-6xl font-normal tracking-tight tabular-nums">
                   30+
                 </span>
-                <span className="text-xs text-white/60">clients</span>
+                <span className="text-sm text-white/70">clients</span>
               </div>
 
-              <p className="mt-4 text-xs text-white/60">
-                {view === "contact"
-                  ? "09-15-51-59-15"
-                  : "Founded in 2021"}
+              <p className="mt-4 text-sm text-white/70">
+                {view === "contact" ? (
+                  <a
+                    href="tel:+251915515915"
+                    className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-[#ff5f00]"
+                  >
+                    +251 915 515 915
+                  </a>
+                ) : (
+                  "Afar Region, Ethiopia"
+                )}
               </p>
-              <p className="mt-1 text-xs text-[#ff5f00]">
+              <p className="mt-1 text-xs font-medium text-[#ff5f00]">
                 Since 2021
               </p>
 
               <hr className="my-7 border-white/10" />
 
-              <ul className="space-y-3.5 text-sm text-white/85">
+              <ul className="flex flex-col gap-3.5 text-sm text-white/85">
                 {[
                   "Afar Urban Development and Construction",
                   "Afar Planning and Development",
@@ -143,7 +170,10 @@ export function PricingSection() {
                   "Afar Planning Institute",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-3">
-                    <span className="flex h-4 w-4 shrink-0 items-center justify-center bg-[#ff5f00] text-[10px] text-white">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-4 w-4 shrink-0 items-center justify-center bg-[#ff5f00] text-[10px] text-white"
+                    >
                       ✓
                     </span>
                     <span>{item}</span>
@@ -167,11 +197,28 @@ export function PricingSection() {
           <p className="font-medium text-[#1d1d1d]">
             Building innovative software solutions for the modern world.
           </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <span>info@caravantechnology.com</span>
-            <span>+251-915-515-915</span>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <a
+              href="mailto:info@caravantechnology.com"
+              className="transition-colors hover:text-[#1d1d1d]"
+            >
+              info@caravantechnology.com
+            </a>
+            <a
+              href="tel:+251915515915"
+              className="transition-colors hover:text-[#1d1d1d]"
+            >
+              +251 915 515 915
+            </a>
             <span>Samara, Afar, Ethiopia</span>
-            <span>caravantechnology.com</span>
+            <a
+              href="https://caravantechnology.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-[#1d1d1d]"
+            >
+              caravantechnology.com
+            </a>
           </div>
         </div>
       </div>
