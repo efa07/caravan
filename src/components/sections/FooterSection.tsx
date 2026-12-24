@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { FooterWebGLCanvas } from "../three/FooterWebGLCanvas";
 
 const CARAVAN_LINKS = [
   { label: "Services", href: "#services" },
@@ -71,8 +70,6 @@ export function FooterSection() {
       aria-labelledby="footer-heading"
       className="relative z-20 w-full overflow-x-clip py-[calc(var(--cvw)*7)] text-white section-x max-md:pt-24 max-md:pb-16"
     >
-      <FooterWebGLCanvas />
-
       {/* Top Final CTA */}
       <div className="relative z-10 max-w-3xl">
         <h2
