@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 
-type Category = "Projects" | "Partners" | "Testimonials" | "Company";
+type Category = "Projects";
 
 interface ShowcaseCard {
   title: string;
@@ -10,12 +10,7 @@ interface ShowcaseCard {
   badge: string;
 }
 
-const CATEGORIES: Category[] = [
-  "Projects",
-  "Partners",
-  "Testimonials",
-  "Company",
-];
+const CATEGORIES: Category[] = ["Projects"];
 
 const CARDS_BY_CATEGORY: Record<Category, ShowcaseCard[]> = {
   Projects: [
@@ -48,80 +43,6 @@ const CARDS_BY_CATEGORY: Record<Category, ShowcaseCard[]> = {
       description:
         "Specialized financial services for managing taxes and royalties compliance. Providing accurate financial reporting and ensuring tax regulation adherence.",
       badge: "Financial Reporting · Tax Compliance",
-    },
-  ],
-  Partners: [
-    {
-      title: "Afar Urban Development and Construction",
-      description:
-        "Partnering to deliver innovative digital solutions for urban development and construction management in the Afar region.",
-      badge: "Trusted Partner",
-    },
-    {
-      title: "Afar Planning and Development",
-      description:
-        "Collaborating on strategic planning tools and digital infrastructure to support regional development initiatives.",
-      badge: "Trusted Partner",
-    },
-    {
-      title: "Afar Mining Resource Development",
-      description:
-        "Providing specialized software solutions for mining resource management, commerce platforms, and license registration.",
-      badge: "Trusted Partner",
-    },
-    {
-      title: "Afar Planning Institute",
-      description:
-        "Supporting research and planning excellence through custom software tools for data analysis and institutional management.",
-      badge: "Trusted Partner",
-    },
-  ],
-  Testimonials: [
-    {
-      title: "Ahmed Hassan",
-      description:
-        "Caravan Technology delivered our construction management platform ahead of schedule. Their expertise in modern web technologies is exceptional.",
-      badge: "Director, Afar Urban Development",
-    },
-    {
-      title: "Fatima Ali",
-      description:
-        "The team's dedication to quality and performance is unmatched. They delivered our project ahead of schedule and exceeded all expectations.",
-      badge: "Project Director, Afar Planning",
-    },
-    {
-      title: "Mohammed Ibrahim",
-      description:
-        "Their mining commerce platform transformed how we handle transactions. The Flutter and Vue.js solution they built is incredibly fast and reliable.",
-      badge: "CTO, Afar Mining Resource",
-    },
-    {
-      title: "Sara Yusuf",
-      description:
-        "Caravan Technology provided us with the perfect balance of technical skill and business understanding. A truly collaborative partner.",
-      badge: "Product Owner, Afar Planning Institute",
-    },
-  ],
-  Company: [
-    {
-      title: "50+",
-      description: "Projects",
-      badge: "Track Record",
-    },
-    {
-      title: "30+",
-      description: "Clients across Ethiopia",
-      badge: "Track Record",
-    },
-    {
-      title: "5+",
-      description: "Years",
-      badge: "Since 2021",
-    },
-    {
-      title: "100%",
-      description: "Satisfaction",
-      badge: "Track Record",
     },
   ],
 };
@@ -254,28 +175,20 @@ export function ExploreMomentsSection() {
 
               <div className="flex flex-col justify-between p-6 lg:col-span-7">
                 <div>
-                  <h3
-                    className={
-                      category === "Company"
-                        ? "font-display text-3xl font-normal tracking-tight text-white tabular-nums"
-                        : "text-lg font-medium text-white"
-                    }
-                  >
+                  <h3 className="text-lg font-medium text-white">
                     {card.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-white/70">
                     {card.description}
                   </p>
                 </div>
-                {category !== "Company" && (
-                  <a
-                    href="#pricing"
-                    className="mt-6 inline-flex w-fit items-center gap-2 border-b border-white/40 pb-0.5 text-sm text-white transition-colors group-hover:border-[#ff5f00] group-hover:text-[#ff5f00]"
-                  >
-                    <span>Start a project</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                )}
+                <a
+                  href="#pricing"
+                  className="mt-6 inline-flex w-fit items-center gap-2 border-b border-white/40 pb-0.5 text-sm text-white transition-colors group-hover:border-[#ff5f00] group-hover:text-[#ff5f00]"
+                >
+                  <span>Start a project</span>
+                  <span aria-hidden="true">→</span>
+                </a>
               </div>
             </article>
           );

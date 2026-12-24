@@ -38,19 +38,13 @@ const COMPANY_LINKS = [
 const CONTACT_LINKS: {
   label: string;
   href?: string;
-  external?: boolean;
 }[] = [
   {
     label: "info@caravantechnology.com",
     href: "mailto:info@caravantechnology.com",
   },
   { label: "+251 915 515 915", href: "tel:+251915515915" },
-  {
-    label: "caravantechnology.com",
-    href: "https://caravantechnology.com/",
-    external: true,
-  },
-  { label: "Samara, Afar, Ethiopia" },
+  { label: "Addis Ababa, Ethiopia" },
 ];
 
 export function FooterSection() {
@@ -97,7 +91,7 @@ export function FooterSection() {
         </div>
 
         <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-white/65">
-          <span>Samara, Afar, Ethiopia</span>
+          <span>Addis Ababa, Ethiopia</span>
           <span aria-hidden="true" className="h-3 w-px bg-white/25" />
           <a
             href="tel:+251915515915"
@@ -195,9 +189,6 @@ export function FooterSection() {
                   {item.href ? (
                     <a
                       href={item.href}
-                      {...(item.external
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
                       className="transition-colors hover:text-[#ff5f00]"
                     >
                       {item.label}
@@ -261,14 +252,6 @@ export function FooterSection() {
         {/* Bottom Copyright */}
         <div className="mt-20 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/65 sm:flex-row sm:items-center">
           <p>© 2026 Caravan Technology. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <a href="#explore" className="transition-colors hover:text-white">
-              Our Portfolio
-            </a>
-            <a href="#showcase" className="transition-colors hover:text-white">
-              About Caravan Technology
-            </a>
-          </div>
         </div>
       </div>
     </footer>
